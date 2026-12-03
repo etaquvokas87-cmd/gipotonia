@@ -1,0 +1,1295 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="P-DTR 4–5"><meta name="theme-color" content="#1D5C7A"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
+<title>P-DTR: семинары 4–5</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: учебная тетрадь-справочник — липкая шапка с тремя режимами, одна колонка ~70ch, тест мышц как метафора (сильная/слабая) */
+:root{
+  --bg:#EEF2F1; --surface:#FFFFFF; --surface-2:#E3E9E7; --ink:#14212A; --muted:#566670; --line:#CBD5D2;
+  --accent:#1D5C7A; --accent-ink:#FFFFFF; --strong:#1C7A5A; --strong-bg:#DDF0E7; --weak:#B8433A; --weak-bg:#F7E1DE; --hl:#FFE9A8; --sk-epi:#F0C9A8; --sk-derm:#F6DCCB; --sk-fat:#FBEFC9; --sk-cell:#FFF7DC; --sk-fat-line:#E8D49A; --nerve:#7A4E9C; --rec:#E9DDF3; --bd:#DCE5E2; --bone:#F1EBDD;
+  --f-display:"Unbounded","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Golos Text",-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F171C; --surface:#162229; --surface-2:#1E2D35; --ink:#E4ECEA; --muted:#93A5AD; --line:#2B3C45;
+  --accent:#7CC0DE; --accent-ink:#0F171C; --strong:#5CC79D; --strong-bg:#173A2E; --weak:#EE8A80; --weak-bg:#43221F; --hl:#5A4A12; --sk-epi:#6E4A3A; --sk-derm:#4F3830; --sk-fat:#4A4330; --sk-cell:#5A5239; --sk-fat-line:#6C6345; --nerve:#C9A2EA; --rec:#3F3352; --bd:#2A3B44; --bone:#3A372F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F171C; --surface:#162229; --surface-2:#1E2D35; --ink:#E4ECEA; --muted:#93A5AD; --line:#2B3C45;
+  --accent:#7CC0DE; --accent-ink:#0F171C; --strong:#5CC79D; --strong-bg:#173A2E; --weak:#EE8A80; --weak-bg:#43221F; --hl:#5A4A12; --sk-epi:#6E4A3A; --sk-derm:#4F3830; --sk-fat:#4A4330; --sk-cell:#5A5239; --sk-fat-line:#6C6345; --nerve:#C9A2EA; --rec:#3F3352; --bd:#2A3B44; --bone:#3A372F; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-block:12px}
+.brand{display:flex;align-items:baseline;gap:10px;flex:1 1 auto;min-width:0}
+.brand b{font-family:var(--f-display);font-weight:700;font-size:20px;letter-spacing:.01em}
+.brand span{color:var(--muted);font-size:13px}
+nav.tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:10px}
+nav.tabs a{font:600 14px/1 var(--f-body);color:var(--muted);text-decoration:none;padding:9px 14px;border-radius:7px}
+nav.tabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding-block:20px 60px}
+h1,h2,h3{text-wrap:balance}
+.lead{font-family:var(--f-display);font-weight:500;font-size:clamp(20px,4vw,26px);line-height:1.25;margin:4px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.label{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* tools row */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.search{flex:1 1 240px;min-width:0;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.chip{font:500 13px/1 var(--f-body);padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);max-width:100%}
+/* reference */
+.sem-h{display:flex;align-items:baseline;gap:10px;margin:26px 0 10px}
+.sem-h h2{font-family:var(--f-display);font-weight:500;font-size:16px;margin:0}
+.sem-h .count{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+details.topic{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+details.topic>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:baseline}
+details.topic>summary::-webkit-details-marker{display:none}
+summary .num{font:500 12px/1 var(--f-mono);color:var(--accent);min-width:2.2em}
+summary .t{font-weight:600;min-width:0}
+summary .arr{color:var(--muted);transition:transform .2s}
+details[open]>summary .arr{transform:rotate(90deg)}
+.body{padding:0 16px 18px;border-top:1px solid var(--line);min-width:0}
+.body h4{font-size:15px;margin:18px 0 6px}
+.body p,.body li{max-width:68ch}
+.body ul,.body ol{padding-left:1.25em;margin:6px 0}
+.body li{margin:3px 0}
+.note{background:var(--surface-2);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:15px}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface-2);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.s{background:var(--strong-bg);color:var(--strong);font-weight:600}
+td.w{background:var(--weak-bg);color:var(--weak);font-weight:600}
+td.n{color:var(--muted)}
+mark{background:var(--hl);color:inherit;border-radius:2px}
+.empty{color:var(--muted);padding:20px 0}
+.src{color:var(--muted);font-size:13px;margin-top:12px}
+/* cards */
+.stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted);margin-bottom:12px}
+.stats b{font-family:var(--f-mono);font-weight:500;color:var(--ink)}
+.bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;display:flex;margin-bottom:16px}
+.bar i{display:block;height:100%}
+.flash{perspective:1400px;cursor:pointer;user-select:none}
+.flash-in{position:relative;min-height:300px;transition:transform .45s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.flash.flipped .flash-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.face.back{transform:rotateY(180deg)}
+.face .q{font-size:clamp(18px,3.4vw,22px);font-weight:600;line-height:1.35}
+.face .a{font-family:var(--f-display);font-weight:500;font-size:clamp(18px,3.6vw,24px);line-height:1.3;color:var(--accent)}
+.face .d{color:var(--ink);font-size:15px}
+.face .hint{margin-top:auto;color:var(--muted);font-size:13px}
+.verdict{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.btn{font:600 15px/1.2 var(--f-body);padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.weak{border-color:var(--weak);color:var(--weak);background:var(--weak-bg)}
+.btn.strong{border-color:var(--strong);color:var(--strong);background:var(--strong-bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn small{display:block;font:500 11px/1.3 var(--f-mono);opacity:.8;margin-top:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0}
+/* quiz */
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.qcard .q{font-size:clamp(17px,3.2vw,20px);font-weight:600;margin:8px 0 14px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:inherit;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt.ok{border-color:var(--strong);background:var(--strong-bg);color:var(--strong);font-weight:600}
+.opt.bad{border-color:var(--weak);background:var(--weak-bg);color:var(--weak)}
+.opt:disabled{cursor:default}
+.res{font-family:var(--f-display);font-size:40px;font-weight:700;margin:6px 0}
+.reslist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.reslist li{background:var(--surface);border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:10px 12px;font-size:14px}
+.reslist li.okl{border-left-color:var(--strong)} .reslist li.badl{border-left-color:var(--weak)}
+/* voice */
+.say{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--f-body);padding:8px 11px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;white-space:nowrap}
+.say svg{width:14px;height:14px;fill:currentColor;flex:none}
+.say.on{background:var(--accent);color:var(--accent-ink)}
+.say.icon{padding:8px}
+details.topic>summary{grid-template-columns:auto 1fr auto auto}
+details.topic.reading{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.face .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom,0px)}
+.player .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:10px}
+.player .now{flex:1 1 200px;min-width:0}
+.player .now b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .now span{font-size:12px;color:var(--muted)}
+.pbtn{font:600 14px/1 var(--f-body);padding:10px 13px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pbtn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-width:7.5em}
+.pset{display:flex;gap:8px;flex-wrap:wrap}
+.pset select{padding:8px 10px;font-size:13px}
+body.has-player main{padding-bottom:150px}
+.phelp{flex:1 1 100%;order:3;margin:0;font-size:13px;line-height:1.45;background:var(--weak-bg);color:var(--ink);border-radius:8px;padding:8px 10px}
+.nosupport{font-size:13px;color:var(--weak)}
+/* schemes */
+.sch{display:grid;gap:12px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.fig.narrow svg{max-width:380px}
+.sk-bg{fill:var(--surface)} .sk-epi{fill:var(--sk-epi)} .sk-derm{fill:var(--sk-derm)} .sk-fat{fill:var(--sk-fat)}
+.sk-cells circle{fill:var(--sk-cell);stroke:var(--sk-fat-line);stroke-width:1}
+.sk-lbl{fill:var(--muted);font:500 10px var(--f-mono);letter-spacing:.04em}
+.sk-hair{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.sk-foll{fill:var(--sk-derm);stroke:var(--ink);stroke-width:1.4}
+.sk-nerve{fill:none;stroke:var(--nerve);stroke-width:2;stroke-linecap:round}
+.sk-nerve.thick{stroke-width:2.4}
+.sk-rec{fill:var(--rec);stroke:var(--nerve);stroke-width:1.6}
+.sk-ring{fill:none;stroke:var(--nerve);stroke-width:1.1}
+.sk-coil{fill:none;stroke:var(--nerve);stroke-width:1.4}
+.hit{fill:transparent;stroke:none}
+.hitline{fill:none;stroke:transparent;stroke-width:18}
+.hot{cursor:pointer;outline:none}
+.hot:hover .sk-rec,.hot:focus-visible .sk-rec,.hot.sel .sk-rec{fill:var(--accent)}
+.hot:hover .sk-nerve,.hot.sel .sk-nerve,.hot:focus-visible .sk-nerve{stroke:var(--accent);stroke-width:3}
+.hot.sel .sk-foll{stroke:var(--accent);stroke-width:3}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.info p,.info li{max-width:68ch}
+.info ul{padding-left:1.2em;margin:6px 0}
+.info-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.info-h b{display:block;font-family:var(--f-display);font-weight:500;font-size:17px;line-height:1.3}
+.bd rect{fill:var(--bd);stroke:var(--line);stroke-width:1.2;transition:fill .25s}
+.bd.w rect{fill:var(--weak)} .bd.e rect{fill:var(--accent)} .bd.a rect{fill:var(--weak);opacity:.75}
+.bd-head{fill:var(--bd);stroke:var(--line);stroke-width:1.2}
+.bd-th6{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.lg-w{background:var(--weak)} .lg-e{background:var(--accent)} .lg-a{background:var(--weak);opacity:.75}
+.chip:disabled{opacity:.45;cursor:default}
+.t-plot{fill:none;stroke:var(--line)} .t-axis{stroke:var(--muted);stroke-width:1}
+.t-zone{opacity:.22} .z0{fill:#3B6FD8} .z1{fill:#5A9BE0} .z2{fill:#8CC3E8} .z3{fill:#9AD3A8} .z4{fill:#F0B35A} .z5{fill:#E2574C}
+.t-curve{fill:none;stroke-width:2.6;stroke-linejoin:round}
+.tc-cp{stroke:#2C5BC0;stroke-dasharray:6 4} .tc-c{stroke:#2F86D9} .tc-w{stroke:#D9822B} .tc-hp{stroke:#C93D33;stroke-dasharray:6 4}
+.t-mark{stroke:var(--ink);stroke-width:2}
+.slider{display:grid;gap:6px;font-size:15px}
+.slider input{width:100%;accent-color:var(--accent)}
+.mer path{stroke:var(--surface);stroke-width:2;transition:opacity .2s}
+.mer text{font:600 12px var(--f-mono);fill:#14212A;pointer-events:none}
+.el-metal path{fill:#C9D3DA} .el-earth path{fill:#E6C77A} .el-fire path{fill:#E7907F} .el-water path{fill:#8FB3D9} .el-wood path{fill:#9CCB94}
+.mer.now path{stroke:var(--ink);stroke-width:3}
+.mer.sel path{stroke:var(--accent);stroke-width:4}
+.mer:hover path,.mer:focus-visible path{opacity:.8}
+.clock-hand{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round} .clock-hub{fill:var(--ink)}
+.sku-bone{fill:var(--bone);stroke:var(--ink);stroke-width:1.5}
+.sku-sut{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.sku-sut.zig{stroke-dasharray:4 3}
+.sku-sut.dash{stroke-dasharray:3 4;stroke-width:1.6}
+.sku-pt{fill:var(--weak);stroke:var(--surface);stroke-width:2}
+.hot:hover .sku-sut,.hot.sel .sku-sut,.hot:focus-visible .sku-sut{stroke:var(--accent);stroke-width:4}
+.hot:hover .sku-pt,.hot.sel .sku-pt,.hot:focus-visible .sku-pt{fill:var(--accent)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match>div{display:grid;gap:8px;align-content:start;min-width:0}
+.mbtn{font:inherit;font-size:14px;text-align:left;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:48px}
+.mbtn.org{background:var(--surface-2)}
+.mbtn.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.mbtn.done{background:var(--strong-bg);color:var(--strong);border-color:var(--strong);opacity:.6;cursor:default}
+.mbtn.bad{background:var(--weak-bg);border-color:var(--weak);color:var(--weak)}
+@media (max-width:560px){.brand span{display:none} nav.tabs{width:100%} nav.tabs a{flex:1;text-align:center;padding:10px 4px;font-size:13px} .flash-in{min-height:340px}}
+@media (prefers-reduced-motion:reduce){.flash-in,summary .arr{transition:none}}
+</style>
+</head><body>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><b>P-DTR</b><span>базовый курс · семинары 4 и 5</span></div>
+  <nav class="tabs" aria-label="Разделы">
+    <a href="#spravochnik" data-v="spravochnik">Справочник</a>
+    <a href="#kartochki" data-v="kartochki">Карточки</a>
+    <a href="#test" data-v="test">Тест</a>
+    <a href="#shemy" data-v="shemy">Схемы</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="v-spravochnik">
+    <p class="lead">Конспект методички</p>
+    <p class="sub">Рецепторы, паттерны ингибиции, классификация дисфункций, краниальные нарушения, ВНЧС, надпочечники, эмоции и меридианы. Нажмите на тему, чтобы раскрыть.</p>
+    <div class="tools">
+      <input id="q" class="search" type="search" placeholder="Поиск: Мейснер, PMRF, глабелла…" autocomplete="off">
+      <button class="chip" data-sem="all" aria-pressed="true">Все</button>
+      <button class="chip" data-sem="4" aria-pressed="false">Семинар 4</button>
+      <button class="chip" data-sem="5" aria-pressed="false">Семинар 5</button>
+      <button class="say" id="readAll"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>Слушать все темы подряд</button>
+    </div>
+    <div id="ref"></div>
+  </section>
+
+  <section id="v-kartochki" hidden>
+    <p class="lead">Карточки</p>
+    <p class="sub">Нажмите на карточку, чтобы увидеть ответ. Оцените себя как при мышечном тесте: «слабая» вернёт карточку в колоду, «сильная» уберёт её из повторения.</p>
+    <div class="tools">
+      <select id="cat" aria-label="Тема карточек"></select>
+      <button class="chip" id="onlyWeak" aria-pressed="false">Только слабые</button>
+      <button class="chip" id="autoVoice" aria-pressed="false">Озвучивать карточки</button>
+      <button class="say" id="audioDeck"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Аудиоповторение</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="bar" id="bar"></div>
+    <div id="cardbox"></div>
+  </section>
+
+  <section id="v-test" hidden>
+    <p class="lead">Тест</p>
+    <p class="sub">10 случайных вопросов по выбранной теме, по 4 варианта ответа. Подготовка к итоговому тестовому контролю.</p>
+    <div class="tools">
+      <select id="qcat" aria-label="Тема теста"></select>
+      <button class="btn primary" id="qstart">Начать тест</button>
+    </div>
+    <div id="quizbox"></div>
+  </section>
+  <section id="v-shemy" hidden>
+    <p class="lead">Схемы</p>
+    <p class="sub">Интерактивные картинки: нажимайте на части схемы, двигайте ползунок, переключайте режимы. Описание появляется под картинкой, его можно прослушать.</p>
+    <div class="tools" id="schemeTabs">
+      <button class="chip" data-sch="skin" aria-pressed="true">Рецепторы кожи</button>
+      <button class="chip" data-sch="body" aria-pressed="false">Паттерны ингибиции</button>
+      <button class="chip" data-sch="temp" aria-pressed="false">Тепло и холод</button>
+      <button class="chip" data-sch="skull" aria-pressed="false">Череп</button>
+      <button class="chip" data-sch="clock" aria-pressed="false">Часы меридианов</button>
+      <button class="chip" data-sch="match" aria-pressed="false">Мышца — орган</button>
+    </div>
+
+    <!-- 1. КОЖА -->
+    <div class="sch" data-panel="skin">
+      <div class="fig"><svg viewBox="0 0 360 270" role="img" aria-label="Разрез кожи с рецепторами">
+        <rect x="0" y="0" width="360" height="270" class="sk-bg"/>
+        <path d="M0 34 Q20 26 40 34 T80 34 T120 34 T160 34 T200 34 T240 34 T280 34 T320 34 T360 34 V78 H0Z" class="sk-epi"/>
+        <path d="M0 78 Q15 92 30 78 Q45 64 60 78 Q75 92 90 78 Q105 64 120 78 Q135 92 150 78 Q165 64 180 78 Q195 92 210 78 Q225 64 240 78 Q255 92 270 78 Q285 64 300 78 Q315 92 330 78 Q345 64 360 78 V176 H0Z" class="sk-derm"/>
+        <rect x="0" y="176" width="360" height="94" class="sk-fat"/>
+        <g class="sk-cells"><circle cx="20" cy="200" r="14"/><circle cx="52" cy="222" r="16"/><circle cx="200" cy="205" r="15"/><circle cx="235" cy="235" r="17"/><circle cx="300" cy="210" r="16"/><circle cx="335" cy="245" r="14"/><circle cx="170" cy="245" r="13"/></g>
+        <text x="352" y="58" class="sk-lbl" text-anchor="end">эпидермис</text>
+        <text x="352" y="168" class="sk-lbl" text-anchor="end">дерма</text>
+        <text x="352" y="262" class="sk-lbl" text-anchor="end">подкожная клетчатка</text>
+        <!-- волос -->
+        <line x1="236" y1="2" x2="236" y2="150" class="sk-hair"/>
+        <g class="hot" data-k="hair" tabindex="0" role="button" aria-label="Рецептор волосяного фолликула">
+          <ellipse cx="236" cy="150" rx="13" ry="18" class="sk-foll"/>
+          <path d="M222 120 q14 10 28 0 M222 132 q14 10 28 0 M224 144 q12 9 24 0" class="sk-nerve"/>
+          <path d="M250 160 Q262 176 258 200" class="sk-nerve"/>
+        </g>
+        <g class="hot" data-k="free" tabindex="0" role="button" aria-label="Свободные нервные окончания">
+          <path d="M40 200 V110 M40 110 L28 56 M40 110 L42 50 M40 110 L54 58 M28 56 l-5 -10 M42 50 l0 -10 M54 58 l6 -10" class="sk-nerve thick"/>
+          <circle cx="40" cy="110" r="14" class="hit"/>
+        </g>
+        <g class="hot" data-k="meissner" tabindex="0" role="button" aria-label="Тельце Мейснера">
+          <ellipse cx="105" cy="82" rx="8" ry="14" class="sk-rec"/>
+          <path d="M98 76 h14 M98 82 h14 M98 88 h14" class="sk-coil"/>
+          <path d="M105 96 Q110 140 100 200" class="sk-nerve"/>
+        </g>
+        <g class="hot" data-k="merkel" tabindex="0" role="button" aria-label="Диски Меркеля">
+          <circle cx="160" cy="74" r="5" class="sk-rec"/><circle cx="172" cy="70" r="5" class="sk-rec"/><circle cx="184" cy="74" r="5" class="sk-rec"/>
+          <path d="M160 79 Q172 100 172 120 M172 75 V120 M184 79 Q172 100 172 120 V200" class="sk-nerve"/>
+          <rect x="150" y="60" width="44" height="26" class="hit"/>
+        </g>
+        <g class="hot" data-k="ruffini" tabindex="0" role="button" aria-label="Тельце Руффини">
+          <path d="M282 124 Q300 112 318 124 Q300 136 282 124Z" class="sk-rec"/>
+          <path d="M288 124 l6 -4 l6 8 l6 -8 l6 4" class="sk-coil"/>
+          <path d="M318 124 Q330 160 322 205" class="sk-nerve"/>
+        </g>
+        <g class="hot" data-k="pacini" tabindex="0" role="button" aria-label="Тельце Пачини">
+          <ellipse cx="110" cy="222" rx="30" ry="20" class="sk-rec"/>
+          <ellipse cx="110" cy="222" rx="22" ry="14" class="sk-ring"/>
+          <ellipse cx="110" cy="222" rx="14" ry="8" class="sk-ring"/>
+          <line x1="96" y1="222" x2="140" y2="222" class="sk-coil"/>
+          <path d="M140 222 Q150 250 146 270" class="sk-nerve"/>
+        </g>
+      </svg></div>
+      <div class="info" id="info-skin"></div>
+    </div>
+
+    <!-- 2. ПАТТЕРНЫ -->
+    <div class="sch" data-panel="body" hidden>
+      <div class="tools">
+        <button class="chip" data-pat="pmrf" aria-pressed="true">PMRF</button>
+        <button class="chip" data-pat="thal" aria-pressed="false">Таламический</button>
+        <button class="chip" data-pat="total" aria-pressed="false">Тотальная гипотония</button>
+        <button class="chip" data-pat="nwr" aria-pressed="false">NWR / FRA</button>
+        <button class="chip" data-pat="nar" aria-pressed="false">NAR</button>
+        <button class="chip" id="patSide">Сторона: правая</button>
+      </div>
+      <div class="fig narrow"><svg viewBox="0 0 220 330" role="img" aria-label="Фигура человека с зонами гипотонии">
+        <text x="10" y="16" class="sk-lbl">ПРАВАЯ</text><text x="210" y="16" class="sk-lbl" text-anchor="end">ЛЕВАЯ</text>
+        <circle cx="110" cy="34" r="19" class="bd-head"/>
+        <rect x="102" y="52" width="16" height="10" class="bd-head"/>
+        <g id="rg-RU" class="bd"><rect x="80" y="62" width="30" height="48" rx="6"/><rect x="50" y="64" width="24" height="116" rx="12" transform="rotate(8 62 64)"/></g>
+        <g id="rg-LU" class="bd"><rect x="110" y="62" width="30" height="48" rx="6"/><rect x="146" y="64" width="24" height="116" rx="12" transform="rotate(-8 158 64)"/></g>
+        <g id="rg-RL" class="bd"><rect x="80" y="110" width="30" height="66" rx="6"/><rect x="82" y="176" width="26" height="140" rx="12"/></g>
+        <g id="rg-LL" class="bd"><rect x="110" y="110" width="30" height="66" rx="6"/><rect x="112" y="176" width="26" height="140" rx="12"/></g>
+        <line x1="40" y1="110" x2="180" y2="110" class="bd-th6"/>
+        <text x="182" y="114" class="sk-lbl">Th6</text>
+        <text x="110" y="326" class="sk-lbl" text-anchor="middle">вид спереди</text>
+      </svg></div>
+      <div class="legend"><span><i class="lg-w"></i>гипотония флексоров</span><span><i class="lg-e"></i>гипотония экстензоров</span><span><i class="lg-a"></i>гипотония всех мышц</span></div>
+      <div class="info" id="info-body"></div>
+    </div>
+
+    <!-- 3. ТЕМПЕРАТУРА -->
+    <div class="sch" data-panel="temp" hidden>
+      <div class="fig"><svg viewBox="0 0 360 200" id="tempSvg" role="img" aria-label="Активность терморецепторов в зависимости от температуры"></svg></div>
+      <label class="slider"><span>Температура кожи: <b id="tVal">32</b> °C</span>
+        <input type="range" id="tRange" min="0" max="60" value="32" step="1"></label>
+      <div class="info" id="info-temp"></div>
+    </div>
+
+    <!-- 4. ЧЕРЕП -->
+    <div class="sch" data-panel="skull" hidden>
+      <div class="fig narrow"><svg viewBox="0 0 240 300" role="img" aria-label="Череп, вид сверху, со швами и точками">
+        <text x="120" y="14" class="sk-lbl" text-anchor="middle">лицо (спереди)</text>
+        <ellipse cx="120" cy="155" rx="92" ry="128" class="sku-bone"/>
+        <text x="120" y="62" class="sk-lbl" text-anchor="middle">лобная</text>
+        <text x="72" y="160" class="sk-lbl" text-anchor="middle">теменная</text>
+        <text x="168" y="160" class="sk-lbl" text-anchor="middle">теменная</text>
+        <text x="120" y="268" class="sk-lbl" text-anchor="middle">затылочная</text>
+        <g class="hot" data-k="coronal" tabindex="0" role="button" aria-label="Венечный шов"><path d="M32 112 Q120 72 208 112" class="sku-sut"/><path d="M32 112 Q120 72 208 112" class="hitline"/></g>
+        <g class="hot" data-k="sagittal" tabindex="0" role="button" aria-label="Сагиттальный шов"><path d="M120 92 L120 218" class="sku-sut zig"/><path d="M120 92 L120 218" class="hitline"/></g>
+        <g class="hot" data-k="lambdoid" tabindex="0" role="button" aria-label="Лямбдовидный шов"><path d="M44 240 L120 218 L196 240" class="sku-sut"/><path d="M44 240 L120 218 L196 240" class="hitline"/></g>
+        <g class="hot" data-k="squamous" tabindex="0" role="button" aria-label="Чешуйчатый шов"><path d="M30 130 Q22 175 40 220" class="sku-sut dash"/><path d="M210 130 Q218 175 200 220" class="sku-sut dash"/><path d="M30 130 Q22 175 40 220 M210 130 Q218 175 200 220" class="hitline"/></g>
+        <g class="hot" data-k="glabella" tabindex="0" role="button" aria-label="Глабелла"><circle cx="120" cy="30" r="9" class="sku-pt"/></g>
+        <g class="hot" data-k="inion" tabindex="0" role="button" aria-label="Наружный затылочный выступ"><circle cx="120" cy="282" r="9" class="sku-pt"/></g>
+        <g class="hot" data-k="asterion" tabindex="0" role="button" aria-label="Астерион"><circle cx="44" cy="240" r="8" class="sku-pt"/><circle cx="196" cy="240" r="8" class="sku-pt"/></g>
+      </svg></div>
+      <div class="info" id="info-skull"></div>
+    </div>
+
+    <!-- 5. ЧАСЫ -->
+    <div class="sch" data-panel="clock" hidden>
+      <div class="fig narrow"><svg viewBox="0 0 300 300" id="clockSvg" role="img" aria-label="Суточные часы меридианов"></svg></div>
+      <div class="info" id="info-clock"></div>
+    </div>
+
+    <!-- 6. ИГРА -->
+    <div class="sch" data-panel="match" hidden>
+      <p class="sub" style="margin-bottom:10px">Выберите мышцу слева, затем орган справа. Верная пара исчезнет. Ошибка подсветится красным.</p>
+      <div class="match"><div id="mL"></div><div id="mR"></div></div>
+      <div class="row"><span id="mScore" class="stats"></span><button class="btn" id="mNew">Новый раунд</button></div>
+    </div>
+  </section>
+  <p class="src">Озвучка работает через встроенный синтезатор речи браузера, без интернета. Голос зависит от устройства: на iPhone лучший русский голос — «Милена (улучшенный)», его можно скачать в Настройки → Универсальный доступ → Устный контент → Голоса.</p>
+  <p class="src">Источник: методические пособия P-DTR, 4 и 5 семинары базового курса (по фотографиям страниц и слайдов). Сокращения: ИМ — индикаторная мышца, АМ — ассоциированная мышца, ТЛ — терапевтическая локализация, УТЛ — универсальная ТЛ, СБС — сфено-базилярное сочленение, НЗВ — наружный затылочный выступ.</p>
+</main>
+
+<div class="player" id="player" hidden>
+  <div class="wrap">
+    <div class="now"><b id="pTitle">—</b><span id="pSub">Озвучка</span></div>
+    <p class="phelp" id="pHelp" hidden><b>Нет звука?</b> На iPhone выключите беззвучный режим (переключатель сбоку корпуса) и прибавьте громкость. Откройте файл в Safari, а не в просмотре «Файлов» или внутри другого приложения. Проверьте, что есть русский голос: Настройки → Универсальный доступ → Устный контент → Голоса → Русский.</p>
+    <div class="pset">
+      <button class="pbtn main" id="pPlay">Пауза</button>
+      <button class="pbtn" id="pNext" hidden>Дальше ›</button>
+      <button class="pbtn" id="pStop">Стоп</button>
+      <select id="pRate" aria-label="Скорость речи"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.4">1.4×</option><option value="1.7">1.7×</option></select>
+      <select id="pVoice" aria-label="Голос"></select>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= СПРАВОЧНИК ================= */
+const TOPICS = [
+// ---------- СЕМИНАР 4 ----------
+{sem:4,title:"Восходящая чувствительная система",html:`
+<p>Восходящая чувствительная система состоит из трёх проводящих систем:</p>
+<ul><li><b>Передне-латеральная система (ALS)</b> — боль, температура, грубое прикосновение, зуд, щекотка, давление, часть проприоцептивных и сексуальные ощущения.</li>
+<li><b>Задние столбы — медиальная петля (DCML)</b>: пучок Голля (медиально, от нижних конечностей и нижних сегментов) и пучок Бурдаха (латерально, от более высоких сегментов) — точное ощущение локализации и интенсивности стимула.</li>
+<li><b>Соматосенсорные пути к мозжечку</b> — бессознательная проприоцепция.</li></ul>
+<h4>Состав ALS</h4>
+<ul><li>Спинотектальный</li><li>Спиномезенцефалический</li><li>Спиногипоталамический</li><li>Спиноретикулярный — <b>палео</b></li><li>Спиноталамический — <b>нео</b></li></ul>
+<div class="note">Осознанное получение информации идёт через спиноталамические пути и задние столбы в задне-вентрально-латеральные ядра таламуса (PLV). Остальная (бессознательная) чувствительность — через спиноретикулярные, спиномезенцефалические, спинотектальные, спиногипоталамические пути и пути к мозжечку; они заканчиваются в ретикулярной формации, среднем мозге, гипоталамусе и мозжечке.</div>
+<p>Экстероцептивный вход — о взаимодействии с окружающей средой; интероцептивный — о внутреннем состоянии тела; проприоцептивный — о позиции тела и его частей.</p>`},
+
+{sem:4,title:"Рецепторы грубого и тонкого прикосновения",html:`
+<p>Рецепторы расположены в эпидермисе, дерме и подкожно-жировой клетчатке. <b>Грубое прикосновение</b> (недискриминационная чувствительность) — человек чувствует касание, но не может его локализовать; волокна идут в спиноталамическом тракте. <b>Тонкое прикосновение</b> локализует источник, но действует несколько секунд; затем ощущение передаётся медленными путями.</p>
+<ul><li>Рецепторы тонкого прикосновения — <b>механорецепторы</b>, ингибируются <b>потиранием</b>.</li>
+<li>Рецепторы грубого прикосновения — <b>ноцицепторы</b>, используют спиноталамические пути, подавляются <b>локальным давлением</b>.</li></ul>
+<h4>Тельца Мейснера</h4>
+<p>Высокочувствительный механорецептор тонкого прикосновения, инкапсулированное окончание, миелинизированное волокно Aβ. Адаптируются за доли секунды, чувствительны к движению предмета над кожей и низкочастотной вибрации. Овальные, 100×50 мкм. Безволосая кожа: пальцы, ладони, стопы, губы, веки, наружные половые органы, соски. Первичночувствующие механорецепторы.</p>
+<h4>Диски Меркеля</h4>
+<p>Сначала сильный и частично адаптирующийся сигнал, затем слабый, медленно адаптирующийся — устойчивое непрерывное касание. Залегают в глубоких слоях эпителия на границе с соединительной тканью. Могут группироваться в <b>тельце Пинкуса-Игго (Iggo Dome)</b> — купол чрезвычайной чувствительности, один нерв Aβ, создаёт паттерн ингибиции <b>NWR</b>.</p>
+<h4>Рецептор грубого прикосновения</h4>
+<p>Свободные нервные окончания, немиелинизированные волокна <b>типа C</b> (0,5–2 мкм): боль, температура, зуд, грубое прикосновение. Дисфункция создаёт паттерн ингибиции <b>PMRF</b>.</p>
+<h4>Таблица 1.1 — P-DTR характеристики</h4>
+<div class="tbl"><table><tr><th>Рецептор</th><th>Класс</th><th>Где</th><th>Собственный стимул</th><th>Противоположный</th><th>Анти-стимул</th></tr>
+<tr><td>Тонкое касание</td><td>Механорецептор</td><td>Где угодно, больше на коже без волос</td><td>Касание предметом до 3 мм</td><td>Поверхностное протирание</td><td>Поверхностное протирание</td></tr>
+<tr><td>Грубое касание</td><td>Ноцицептор</td><td>Где угодно</td><td>Касание предметом до 3 мм, укол острым, температура</td><td>Поверхностное протирание</td><td>Глубокое давление (Пачини)</td></tr></table></div>
+<h4>Варианты пар</h4>
+<ul><li>Первичная тонкое касание / вторичная грубое прикосновение</li><li>Первичная грубое касание / вторичная тонкое касание</li><li>Первичная грубое касание / вторичная нео, палео, температура, проводящие тракты</li></ul>
+<p>Состояние переключения чаще вызывают дисфункции палео и грубого касания, чем нео.</p>
+<h4>Визуальная диагностика</h4>
+<ul><li>Грубое касание: компенсация спиногипоталамическим трактом — рост волос (обильные волосы на лице, против роста).</li>
+<li>Много родинок на одной стороне лица — вероятна дисфункция рецепторов тонкого касания (невус как проявление компенсации).</li></ul>
+<h4>Причины</h4>
+<p>Пренатальный и натальный период (обвитие пуповиной, акушерское пособие, реанимация), сильный ветер или поток кондиционера, удар со скольжением, ожог, падение с транспорта, растянутый или незаживающий рубец, выдёргивание дренажа.</p>
+<div class="note"><b>Клинический случай.</b> Пациент 15 лет, кривошея после родов. Первичная — рецептор грубого касания на правой поверхности шеи; вторичная основная — спиногипоталамический путь. Обильный рост волос на лице, тотальная гипотония, правосторонний сколиоз.</div>`},
+
+{sem:4,title:"Паттерны ингибиции",html:`
+<div class="tbl"><table><tr><th>Паттерн</th><th>Суть</th><th>Рецепторы</th></tr>
+<tr><td><b>NWR / FRA</b><br>отдёргивание</td><td>Nociception withdrawal reflex / flexor reflex afferent — паттерн быстрой боли</td><td>Нео, тонкое касание, холод (обычно), щекотка; Aδ-волокна</td></tr>
+<tr><td><b>PMRF</b></td><td>Ponto-medullary reticular formation — медленная продолжительная боль. Гипотония флексоров выше Th6 с одной стороны и экстензоров ниже Th6 с другой</td><td>Палео, грубое касание, тепло (обычно); C-волокна</td></tr>
+<tr><td><b>Таламический</b></td><td>Гипотония половины тела с одной стороны (при продолжительной стимуляции ноцицепторов)</td><td>Перестимуляция нео и палео</td></tr>
+<tr><td><b>NAR</b></td><td>Nociceptive approach reflex — рефлекс приближения: ингибиция на уровне нижней части продолговатого мозга или спинного мозга; противоположен отдёргиванию</td><td>Зуд</td></tr></table></div>
+<p>Правило для терморецепторов: медленный рецептор — PMRF, быстрый — FRA/NWR. При перестимуляции нео и палео — таламический ответ или тотальная гипотония (гипертонус).</p>`},
+
+{sem:4,title:"Построение дисфункций Гольджи и таблица дисфункций",html:`
+<ul><li><b>Первичная дисфункция</b> — основная дисфункция, дисфункциональный рецептор. Высокосигнальный.</li>
+<li><b>Основная вторичная</b> — основная компенсация первичной (дисфункциональный компенсаторный рецептор). Высокосигнальный.</li>
+<li><b>Виртуальная вторичная</b> — дополнительная компенсация первичной. Высокосигнальный.</li></ul>
+<p>Виды построения: базовая, мульти (несколько вторичных, в т.ч. виртуальные), гипер 1, гипер 2 и выше, гипер мульти.</p>
+<h4>Табл. 2.1 — Классификация дисфункций</h4>
+<div class="tbl"><table>
+<tr><th>Тип</th><th>Первичная</th><th>Вторичная осн.</th><th>Третичная осн.</th><th>Вторичная вирт.</th><th>Третичная вирт.</th><th>ИМ+ТЛ</th></tr>
+<tr><td>Базовая</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="n">не опред.</td><td class="n">не опред.</td><td class="s">Сильная</td></tr>
+<tr><td>Мульти</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="s">Сильная</td></tr>
+<tr><td>Гипер 1</td><td class="w">Слабая</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="n">не опред.</td><td class="n">не опред.</td><td class="s">Сильная</td></tr>
+<tr><td>Гипер 2</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="n">не опред.</td><td class="n">не опред.</td><td class="s">Сильная</td></tr>
+<tr><td>Гипер 3</td><td class="w">Слабая / +ТЛ</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="n">не опред.</td><td class="n">не опред.</td><td>ТЛ П — слабая<br>ТЛ ВТ — сильная</td></tr>
+<tr><td>Гипер 4</td><td class="w">Слабая / +ТЛ</td><td class="w">Слабая / +ТЛ</td><td class="w">Слабая</td><td class="n">не опред.</td><td class="n">не опред.</td><td>ТЛ П — слаб.<br>ТЛ ВТ — слаб.</td></tr>
+<tr><td>Гипер 5</td><td class="w">Слабая / +ТЛ / +УТЛ</td><td class="w">Слабая / +ТЛ / +УТЛ</td><td class="w">Слабая</td><td class="n">не опред.</td><td class="n">не опред.</td><td class="w">Слабая / +ТЛ / +УТЛ</td></tr>
+<tr><td>Гипер мульти 1</td><td class="w">Слабая</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="s">Сильная</td><td class="s">Сильная</td></tr>
+<tr><td>Гипер мульти 2</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="s">Сильная</td></tr>
+<tr><td>Гипер мульти 3</td><td class="w">Слабая / +ТЛ</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая</td><td>ТЛ П — слабая<br>ТЛ ВТ — сильная</td></tr>
+<tr><td>Гипер мульти 4</td><td class="w">Слабая / +ТЛ</td><td class="w">Слабая / +ТЛ</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая / +ТЛ</td></tr>
+<tr><td>Гипер мульти 5</td><td class="w">Слабая / +ТЛ / +УТЛ</td><td class="w">Слабая / +ТЛ / +УТЛ</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая</td><td class="w">Слабая / +ТЛ / +УТЛ</td></tr>
+</table></div>
+<div class="note">Правило провокации первичной (C) снимает ответ вторичной, но <b>не работает в случае капсульных Гольджи</b>. <b>«Золотое правило»</b> работает даже в случае капсульных Гольджи.</div>`},
+
+{sem:4,title:"Позиционные рецепторы сустава",html:`
+<p>Позиционные проприорецепторы чаще всего находятся в капсуле сустава и связках — это рецепторы Гольджи. Отвечают за <b>бессознательное</b> и <b>сознательное</b> чувство позиции сустава (ЧПС). Правила одинаковы, различаются только неврологические пути.</p>
+<h4>Бессознательные пути</h4>
+<p>Спиномозжечковые пути позволяют ходить и выполнять сложные действия бессознательно. Мозжечок: три пары ножек; червь стабилизирует центр тела и равновесие. Отделы: старый (палеоцеребеллум) — тонус, поза, координация; новый (неоцеребеллум) — тонкая моторика и речь; древний (архицеребеллум) — вестибулярные ядра, равновесие.</p>
+<ul><li><b>Задний спиномозжечковый путь Флексига</b> — неперекрещенный, через нижнюю ножку.</li>
+<li><b>Передний путь Говерса</b> — дважды перекрещенный, через верхнюю ножку.</li></ul>
+<p>Оба проводят импульсы преимущественно к гомолатеральной половине мозжечка.</p>
+<h4>Сознательные пути</h4><p>Соединяют таламус и кору — позволяют описать положение конечности.</p>
+<h4>Особенности бессознательной дисфункции</h4>
+<ul><li>Мышцы ингибируются в специфической позиции сустава, когда пациент думает о чём-то отвлечённом.</li>
+<li>Мышцы усиливаются при изменении позиции глаз (сигнал идёт по спиномозжечковому тракту).</li></ul>
+<p>При сознательной дисфункции мышцы ингибируются, когда пациент думает о суставе и движении. Гипердисфункцию можно заподозрить, если гипотония выявляется в самом начале движения.</p>
+<h4>Диагностика</h4><ol><li>Находим дисфункцию позиции сустава тестом мышц сустава или ИМ с УТЛ и нужным путём (сознательный/бессознательный).</li><li>ТЛ на дистальную кость сустава усиливает ингибированные мышцы (ТЛ меняет знак).</li><li>Через 2ТЛ — первичность/вторичность.</li><li>Пара первичная / вторичная основная.</li><li>Лечение.</li></ol>
+<p>Пара: Гольджи/Гольджи. Первичная в тестируемом суставе, вторичная — в дистальном (иногда в том же суставе, редко; такие разрешаются сами).</p>
+<h4>Лечение</h4><ol><li>Конечность в соответствующее положение.</li><li>Пациент думает о суставе (сознательная) или о другом (бессознательная).</li><li>Стимулируем вторичную основную (обычно дистально) или TS линию.</li><li>Лечим сознательную и бессознательную дисфункции, которые могут быть в одном суставе.</li></ol>`},
+
+{sem:4,title:"Рецепторы тепла и холода",html:`
+<ul><li><b>Холодовые</b>: более многочисленны; миелинизированные Aδ окончания (85%) в базальных эпидермальных клетках + свободные окончания C (15%). Реагируют на охлаждение; ниже 10 °C подключаются холодовые болевые рецепторы.</li>
+<li><b>Тепловые</b>: свободные окончания C (85%) + Aδ (15%), стимулируются выше 30 °C.</li>
+<li>Ниже 10 °C и выше 45 °C срабатывают болевые рецепторы.</li></ul>
+<p>Около 250 000 холодовых рецепторов на глубине 0,17 мм; тепловые глубже — 0,3 мм. Поэтому холод воспринимается раньше тепла. Наиболее чувствительна кожа лица, наименее — нижних конечностей. Путь: задние корешки → задние рога → спиноталамический тракт → таламус → соматосенсорная кора; часть — к гипоталамусу (центр терморегуляции).</p>
+<div class="tbl"><table><tr><th></th><th>Холодовая боль</th><th>Горячая боль</th></tr>
+<tr><td>Тип</td><td>Обычно быстрая</td><td>Обычно медленная</td></tr><tr><td>Ощущение</td><td>Резко, остро</td><td>Притуплённая, жжение</td></tr>
+<tr><td>Волокна</td><td>Aδ, некоторые C</td><td>C</td></tr><tr><td>Паттерн</td><td>NWR / FRA</td><td>PMRF</td></tr></table></div>
+<h4>Частые пары</h4>
+<ul><li>Холод (NWR) + палео (PMRF) — 85%</li><li>Холод (PMRF) + нео (NWR) — 15%</li><li>Тепло (PMRF) + нео (NWR) — 85%</li><li>Тепло (NWR) + палео (PMRF) — 15%</li></ul>
+<h4>Табл. 4.2</h4>
+<div class="tbl"><table><tr><th>Рецептор</th><th>Класс</th><th>Где</th><th>Стимул</th><th>Противоположный</th><th>Анти-стимул</th></tr>
+<tr><td>Холод</td><td>Ноцицептор</td><td>Где угодно</td><td>Холодный предмет</td><td>Любой ноцицептор кроме тепла, проводящий путь</td><td>Глубокое давление (Пачини)</td></tr>
+<tr><td>Тепло</td><td>Ноцицептор</td><td>Где угодно</td><td>Умеренно горячий предмет</td><td>Любой ноцицептор кроме холода, проводящий путь</td><td>Глубокое давление (Пачини)</td></tr></table></div>
+<p>Тепловые рецепторы могут быть в паре с грубым касанием и проводящими путями.</p>`},
+
+{sem:4,title:"Рецепторы зуда и щекотки",html:`
+<p>Очень чувствительные, быстро адаптирующиеся свободные нервные окончания поверхностных слоёв кожи. Боль вызывает рефлекс отдёргивания, зуд — рефлекс «приближения и обработки» (почёсывание). Болевой сигнал подавляет зуд в спинном мозге путём латеральной ингибиции.</p>
+<ul><li>Нагревание кожи до 41 °C блокирует зуд, но усиливает боль.</li><li>Удаление эпидермиса убирает зуд, боль остаётся.</li></ul>
+<p><b>Щекотка</b> — быстрая передача (неоспиноталамический путь, миелиновые волокна), паттерн <b>NWR</b>. <b>Зуд</b> — медленная передача по безмиелиновым C-волокнам (палеоспиноталамический путь), паттерн <b>NAR</b>.</p>
+<div class="tbl"><table><tr><th>Рецептор</th><th>Паттерн</th><th>Стимул</th><th>Противоположный</th><th>Анти-стимул</th></tr>
+<tr><td>Щекотка</td><td>NWR</td><td>Лёгкое проглаживание пальцами</td><td>Зуд</td><td>Глубокое давление (Пачини)</td></tr>
+<tr><td>Зуд</td><td>NAR</td><td>Лёгкое проглаживание пальцами</td><td>Щекотка, расчёсывание (боль)</td><td>Глубокое давление (Пачини)</td></tr></table></div>
+<p>Сопутствующие симптомы: кожные проблемы; респираторные проявления с избытком слизи; слабые ассоциированные мышцы.</p>`},
+
+{sem:4,title:"Алгоритм работы с ноцицепторами",html:`
+<ol><li>Найти место травмы. Антистимул (давление) меняет рефлекторный ответ ассоциированных гипотоничных мышц — в зоне возможен дисфункциональный ноцицептор: нео, палео, грубое касание, тепло, холод, зуд, щекотка.</li>
+<li>Определить вид рецептора: УТЛ + стимул рецептора.</li><li>Определить первичность / вторичность.</li><li>Найти пару первичная / вторичная основная.</li><li>Лечение.</li></ol>
+<div class="note">Пример диагноза: двусторонний гонартроз 3 ст.; гипотония по паттерну PMRF как следствие дисфункции рецептора грубого касания на рубце от лапаротомии; дисфункция неоспиноталамического рецептора на месте стоматологического воздействия; категория таза 2,3; эмоциональная нагрузка левого полушария.</div>`},
+
+{sem:4,title:"Спиноталамические дисфункции (проводящие пути ALS)",html:`
+<h4>Спинотектальный путь</h4><p>Заканчивается в глубоких слоях верхних холмиков четверохолмия. Вызывает рефлекторный поворот верхней части тела, головы и глаз к болевому стимулу.</p>
+<ul><li>Стимуляция визуального тракта — <b>перевести взгляд в сторону травмы</b> или места операции.</li><li>Стимуляция аудио-тракта — <b>хлопок или щелчок</b> в области травмы.</li></ul>
+<h4>Спиномезенцефалический путь</h4><p>Заканчивается в периакведуктальном сером веществе и ядре шва среднего мозга — «нисходящие, боль ингибирующие системы». Часть волокон — к парабрахиальным ядрам (Кёлликера-Фюзе) → миндалевидное тело: эмоциональный компонент боли.</p><p>Провокация — <b>подумать о боли</b>.</p>
+<h4>Спиногипоталамический путь</h4><p>Волокна поднимаются к гипоталамусу, к нейронам гипоталамо-спинального тракта; ассоциирован с автономным и рефлекторным (эндокринным, сердечно-сосудистым) ответами. Компенсация грубого касания этим трактом проявляется ростом волос.</p>
+<h4>Пары</h4><p>Проводящие пути могут быть в паре между собой или с любым ноцицептором, кроме рецепторов зуда и щекотки.</p>`},
+
+{sem:4,title:"Пищевая непереносимость",html:`
+<p>Неиммунная реакция: пищеварительная система не может расщепить пищу. Причины: дефицит ферментов, чувствительность к пищевым добавкам, реакция на природные химические вещества. Симптомы: вздутие, метеоризм, диарея, СРК, сыпь, головная боль, язвы во рту.</p>
+<h4>Диагностика в P-DTR</h4>
+<p>Гипотония ИМ или тотальная гипотония после еды может означать: дисфункцию ядер мозга, рецепторов языка или ноцицепцию на голове/шее (часто). Чистая непереносимость обычно связана с конкретным веществом — его исключают.</p>
+<ul><li><b>Антистимул — прополоскать рот чистой водой.</b> Тонус нормализуется на десятки секунд — минуты.</li>
+<li>Если гипотония не наступает — провоцируем её приёмом пищи.</li>
+<li>Антистимулом проходим места травм и операций; где антистимул отменил гипотонию — лечим ноцицепцию (чаще голова).</li></ul>
+<p>Ядра черепных нервов и рецепторы языка — на курсах Интермедиа и Адванс.</p>`},
+
+{sem:4,title:"Отражённая боль от внутренних органов (VRP)",html:`
+<p><b>Миофасциальный болевой синдром</b> — хроническая боль с миофасциальными триггерными зонами (уплотнение в мышце, моторная дисфункция, локальная и отражённая боль).</p>
+<p><b>Дерматомы и миотомы.</b> Тактильные дерматомы перекрываются шире болевых, поэтому уровень корешка лучше определять по болевой чувствительности. Поражение периферического нерва даёт несегментарные расстройства.</p>
+<p><b>Зоны Захарьина-Геда.</b> Причины отражённой боли: конвергенция кожных и висцеральных ноцицептивных афферентов на одних нейронах заднего рога; ветвление первичного афферента (одно волокно иннервирует кожу и орган); аксон-рефлекс.</p>
+<p>Зоны связаны с эмбриогенезом органа: связь дерматома и органа сохраняется независимо от нынешнего положения органа (сердце → шея, над плечом, грудные мышцы, рука, загрудинная область).</p>
+<h4>Причины висцеральной боли</h4><ul><li>Ишемия тканей</li><li>Химическое повреждение поверхности органа</li><li>Спазм гладкой мускулатуры полого органа</li><li>Избыточное растяжение полого органа</li><li>Растяжение связок</li></ul>
+<h4>Мышца — ассоциированный орган (Гудхарт)</h4>
+<div class="tbl"><table><tr><th>Орган</th><th>Мышцы</th></tr>
+<tr><td>Сердце</td><td>Подлопаточная</td></tr><tr><td>Лёгкие</td><td>Передняя зубчатая, дельтовидная, клюво-плечевая</td></tr>
+<tr><td>Печень</td><td>Грудинная порция большой грудной, ромбовидная</td></tr><tr><td>Желчный пузырь</td><td>Подколенная</td></tr>
+<tr><td>Желудок</td><td>Ключичная порция большой грудной, круглый пронатор, бицепс</td></tr>
+<tr><td>Селезёнка</td><td>Средняя и нижняя трапеция</td></tr><tr><td>Поджелудочная</td><td>Широчайшая, трицепс</td></tr>
+<tr><td>Тонкий кишечник</td><td>Квадрицепс (прямая бедра), мышцы живота</td></tr>
+<tr><td>Толстый кишечник</td><td>Хамстринги, квадратная мышца поясницы (аппендикс), напрягатель широкой фасции</td></tr>
+<tr><td>Почки</td><td>Поясничная, подвздошная</td></tr>
+<tr><td>Мочевой пузырь</td><td>Разгибатели спины, передняя большеберцовая, малоберцовые</td></tr>
+<tr><td>Надпочечники</td><td>Портняжная, нежная, икроножная, камбаловидная, задняя большеберцовая</td></tr>
+<tr><td>Репродуктивные органы</td><td>Ягодичные, грушевидная, аддукторы</td></tr><tr><td>Простата и матка</td><td>Гребешковая</td></tr>
+<tr><td>Щитовидная</td><td>Малая круглая</td></tr><tr><td>Паращитовидная</td><td>Подниматель лопатки</td></tr><tr><td>Тимус</td><td>Подостная</td></tr>
+<tr><td>Мозг</td><td>Надостная</td></tr><tr><td>Глаза и уши</td><td>Верхняя трапеция</td></tr><tr><td>Синусы</td><td>Сгибатели шеи, грудино-ключично-сосцевидная</td></tr></table></div>`},
+
+{sem:4,title:"Тест PILUS",html:`
+<p>Флексия поясничного отдела на 35° (стул или кушетка) с давлением на верхушку крестца, либо клин под крестцом без флексии.</p>
+<p><b>Нормальный ответ</b> — появляется гипотония: правой грушевидной, правой подвздошной, левой широчайшей, левой верхней трапеции, правой ГКС.</p>
+<p>Проверять PILUS при: категории таза 1, 2, 3; фиксации крестца; дисфункции пояснично-подвздошной мышцы.</p>`},
+
+// ---------- СЕМИНАР 5 ----------
+{sem:5,title:"О 5 семинаре",html:`
+<p>Заключительный семинар базового курса: краниосакральная система с позиции P-DTR, стоматогнатическая система, надпочечники, техники эмоционального баланса, дисфункции меридианов, тест моно- и мультизадачности. В конце — тестовый контроль и сертификат P-DTR.</p>`},
+
+{sem:5,title:"Кости и швы черепа",html:`
+<p>23 кости: 7 непарных и 16 парных, плюс 3 пары слуховых косточек. Кости соединяются швами — специализированными суставами (исследования Фриманна с датчиками). Единственный подвижный сустав — височно-нижнечелюстной.</p>
+<ul><li><b>Теменные</b>: на вдохе сагиттальный шов расходится латерально.</li><li><b>Височные</b>: ротация через каменистую часть; на вдохе чешуйчатая порция движется вперёд и наружу («как жабры у рыбы»).</li>
+<li><b>Лобная</b>: на вдохе метопический шов — во внутреннюю ротацию.</li><li><b>Клиновидная</b>: «бабочка», связана с 12 костями, ротируется в клиновидно-чешуйчатой стержневой точке (PSS).</li>
+<li><b>СБС</b> на вдохе — флексия; сосцевидный отросток — задне-медиально.</li></ul>
+<p>Зубчатые швы: венечный, сагиттальный, лямбдовидный. Череп — закрытая кинематическая цепь: нарушение одного звена передаётся всем остальным.</p>`},
+
+{sem:5,title:"Краниальные нарушения: общие правила",html:`
+<p>Краниальные нарушения — дисфункции органов Гольджи, как категории таза. Если в шве есть напряжение рецептора Гольджи, нервная система реализует краниальную дисфункцию как компенсацию. Бывают <b>капсульные и некапсульные</b>. Характерен <b>дыхательный паттерн</b>.</p>
+<h4>Поддерживаемое вдохом нарушение</h4>
+<ul><li>Слабая АМ усиливается при задержке глубокого вдоха.</li><li>Сильная АМ или ИМ с УТЛ слабеет при задержке глубокого выдоха.</li>
+<li>Провокация сосцевидного отростка: общий вектор — <b>давление вперёд</b> (возможны передне-латеральный и передне-медиальный).</li></ul>
+<h4>Поддерживаемое выдохом нарушение</h4>
+<ul><li>Слабая АМ усиливается при задержке глубокого выдоха; сильная слабеет на вдохе.</li><li>Провокация сосцевидного отростка: <b>давление назад</b> (задне-латерально или задне-медиально).</li>
+<li>Пара рецепторов: астерион на контрлатеральной стороне; нёбно-клиновидный шов.</li></ul>
+<h4>Когда искать краниальные дисфункции</h4>
+<ul><li>Травмы и операции на черепе</li><li>Стоматология с экстракцией зубов</li><li>Асимметрия тела и лица</li><li>Дисбаланс вегетативной НС</li><li>Проблемы ЛОР-органов, глаз</li><li>Дисфункция черепных нервов, ходьбы</li><li>Привычка подпирать щёку рукой</li></ul>`},
+
+{sem:5,title:"Краниальные дисфункции по видам",html:`
+<h4>Дисфункция глабеллы</h4>
+<p>Ассоциирована с <b>гипертензией</b>: после коррекции диастолическое давление часто сразу снижается на 10–20 мм рт. ст. Провокация — надавливание навстречу глабеллы и НЗВ (или остистых). ТЛ положительна при одновременном касании глабеллы и НЗВ. Капсульные Гольджи. Частые пары: глабелла и НЗВ, верхние шейные позвонки, средняя линия или верхушка крестца. Дыхательный паттерн: глубокий долгий вдох носом или ртом → гипотония ИМ с УТЛ. Также проблемы с лёгкими и шеей. В 60% случаев дисфункции крестца с тем же респираторным паттерном (хамстринги на вдохе лёжа на животе).</p>
+<h4>Височная выпуклость («банановая голова»)</h4>
+<p>Выпуклость на стороне дисфункции, вогнутость и часто опускание теменной кости с другой стороны. <b>Билатеральная слабость ключичных порций большой грудной</b> (при тесте вместе), слабость флексоров шеи. Гипохлоргидрия, нарушение пищеварения, вздутие, дискомфорт через 2–3 часа после еды. Тест: выдох, частичный вдох, задержка. Провокация: давление кзади на лобную + кпереди на затылочную. Первичная часто на стороне выпуклости, основная — на стороне опускания теменной.</p>
+<h4>Опускание теменной кости</h4>
+<p>Слабость глубоких флексоров шеи и ГКС. Слабая АМ усиливается при удержании выдоха. Провокация — подъём височной части границы теменной кости. ТЛ — преимущественно вдоль чешуйчатого шва.</p>
+<h4>Внутренняя ротация лобной кости</h4>
+<p>Головная боль «за глазом», глаз кажется меньше на стороне поражения, чувствительность при надавливании на закрытый глаз. Провокация: надавить нижне-медиально и назад на скуловую кость со стороны моляров. Рецепторы: крестовидный шов (обычно первичен), венечный, скуловые, нёбно-основной и крыловидный.</p>
+<h4>Наружная ротация лобной кости</h4>
+<p>Боль в глазу, глаз кажется больше. Провокация: потянуть центральный резец вниз и вперёд (или передний отросток верхней челюсти). Рецепторы: скуловые швы, нёбно-основной (к/л сторона), поперечная порция крестовидного шва.</p>
+<h4>Дисфункция назосфеноида</h4>
+<p>Связана с гипофизом. Слабость мышц эндокринных желёз (поджелудочная, половые, щитовидная, паращитовидная, гипоталамус, надпочечники); боль в крестце или копчике. Боковой наклон сфеноида. Провокация: надавить на носовую кость медиально. Рецепторы: внутренний угол глаза / назо-лобный, нёбно-основной / крыловидный, большое крыло, крестцово-копчиковое соединение.</p>
+<h4>Универсальное нарушение черепа</h4>
+<p>Дыхательный паттерн: сильная ИМ слабеет при дыхании <b>через одну ноздрю</b> (положительна только одна сторона); слабая АМ усиливается при дыхании через ту же ноздрю. АМ: хамстринги, квадратная мышца спины. Провокация: один сосцевидный вверх, другой вниз; вращение затылка. ТЛ: надкостница затылка (обычно первична), лямбдовидный, затылочно-мастоидальный швы, астерион, ипсилатеральный крыловидный отросток.</p>`},
+
+{sem:5,title:"Дисфункции швов черепа",html:`
+<div class="tbl"><table><tr><th>Шов</th><th>Особенности</th><th>Рецепторы / пары</th></tr>
+<tr><td>Сагиттальный</td><td>Провокация — раздвинуть сагиттальный шов</td><td>Сагиттальный (обычно первичен); верхнечелюстные швы ниже носа и во рту; подбородочный шов (симфиз)</td></tr>
+<tr><td>Лямбдовидный</td><td>Часто связан с синдромом закрытого илеоцекального клапана; может быть обусловлен жирами в диете. Провокация — раздвигаем или сближаем затылочную и теменную кости; одна фаза дыхания отменяет ответ</td><td>В лямбдовидном шве</td></tr>
+<tr><td>Чешуйчатый</td><td>Слабость верхней трапеции, иногда дельтовидных; часто начало или конец длинной кинематической цепи; головная боль; связь с избытком сахара</td><td>Провокация растяжением или сближением</td></tr>
+<tr><td>Скуловой</td><td>Провокация растяжением/сближением</td><td>Пары между швами одной скуловой кости или в швах противоположной</td></tr>
+<tr><td>Нёбный / крестовидный</td><td>Билатеральная слабость задних дельтовидных; ингибиция между средней и верхней трапецией; возможна ромбовидная, клюво-плечевая</td><td>Первичный обычно в межнёбной части; пары: подбородочный шов, швы верхней челюсти, сагиттальный</td></tr></table></div>`},
+
+{sem:5,title:"Стоматогнатическая система и ВНЧС",html:`
+<p>Закрытая кинематическая цепь: череп — нижняя челюсть — подъязычная кость — плечевой пояс. ВНЧС — парный, эллипсовидный, двухосный комбинированный сустав; суставной диск делит полость на два этажа. Открывание: сначала вращение в нижнем этаже, затем скольжение головки с диском вперёд на бугорок (верхний этаж).</p>
+<h4>Мышцы по движениям</h4>
+<div class="tbl"><table><tr><th>Движение</th><th>Мышцы</th></tr>
+<tr><td>Закрывание</td><td>Височная, жевательная, медиальная крыловидная, верхнее брюшко латеральной крыловидной</td></tr>
+<tr><td>Открывание</td><td>Нижнее брюшко латеральной крыловидной, переднее брюшко двубрюшной</td></tr>
+<tr><td>Латерализация</td><td>Противоположная медиальная крыловидная и нижнее брюшко латеральной крыловидной; височная своей стороны</td></tr>
+<tr><td>Протрузия</td><td>Нижнее брюшко латеральной крыловидной</td></tr>
+<tr><td>Ретрузия</td><td>Глубокие волокна жевательной, задняя порция височной</td></tr></table></div>
+<p>Двубрюшная соединяет подъязычную кость с сосцевидным отростком и подбородком; сокращается при полном открывании рта.</p>
+<h4>Тестирование ВНЧС</h4>
+<ol><li>Наблюдение: мобильность, разговор, симметрия.</li><li>Мобильность — пальцы в наружном слуховом проходе; трансляция мыщелка — в проходе и под скуловой дугой.</li><li>Все активные движения челюсти с УТЛ и ИМ.</li></ol>
+<ul><li><b>Щелчок при открывании</b> — дисбаланс височной вместе с наружной крыловидной и двубрюшной.</li>
+<li><b>Щелчок при закрывании</b> — гипертоничность латеральной крыловидной вместе с жевательной и щёчной.</li></ul>
+<h4>Неврологический зуб</h4>
+<p>Позиция зуба оценивается мембраной пародонта (периодонтальная связка — как Гольджи в мышце). Дисбаланс зуба стимулирует нервы; зубы связаны с меридианами и мышцами. Подозревать: возвращающиеся мышечные гипотонии; гипотония после травмы рта, челюсти или стоматолога.</p>`},
+
+{sem:5,title:"Надпочечники",html:`
+<p>Треугольные железы на верхушках почек, 3–5 см высотой. <b>Корковое вещество</b> (зоны: клубочковая — минералокортикоиды, альдостерон; пучковая — глюкокортикоиды, кортизол; сетчатая — андрогены). <b>Мозговое</b> — адреналин и норадреналин («бей или беги»), иннервируется преганглионарными симпатическими волокнами T5–T11. Кровоснабжение: верхняя, средняя и нижняя надпочечниковые артерии.</p>
+<ul><li><b>Синдром Кушинга</b> — избыток кортизола (опухоль, приём кортизола, врождённая гиперплазия).</li>
+<li><b>Болезнь Аддисона</b> — недостаток кортизола: анемия, низкое давление, слабость, бронзовая пигментация кожи, потеря веса.</li></ul>
+<h4>Общий адаптационный синдром (GAS), Ганс Селье</h4>
+<p>4 категории стресса: физический, химический, эмоциональный, температурный. Фазы: <b>тревога → сопротивление → истощение</b>. Триада хронического стресса: увеличение коры надпочечников, атрофия тимуса и лимфоидной ткани, язвы желудка и 12-перстной кишки.</p>
+<h4>Симптомы и признаки</h4>
+<ul><li>Низкая энергия, головокружение при вставании, чувствительность глаз к свету, астма, мышечно-скелетные симптомы</li>
+<li>Падение давления при вставании (Рэгланд), расширение зрачка, громкий лёгочный компонент II тона, признак Рогова, натрий в моче</li>
+<li>Ингибиция мышц: <b>портняжная, нежная, задняя большеберцовая, икроножная, камбаловидная</b></li></ul>
+<h4>Лечение и тесты</h4>
+<ol><li>Общая слабость после минимальной стимуляции любого сустава или сухожилия — фаза истощения.</li>
+<li>Длительность сужения зрачка на свет.</li>
+<li>Гипер/гипотонус из-за пищевой непереносимости — прополоскать рот и почистить язык зубами 2–3 раза → нормотонус примерно на минуту.</li>
+<li>Из-за химической непереносимости — <b>проба Вальсальвы</b> → нормотонус.</li>
+<li>Непереносимость 2+ продуктов: один — главный стрессор, остальные вторичны; иногда первичен химический фактор.</li>
+<li>Стрессорами могут быть звук, спектр света, хроническая боль.</li></ol>
+<p>P-DTR: тестируем АМ надпочечников, стимул — симпатический (поцарапать) или парасимпатический. Частые пары: другой надпочечник, тимус, почка.</p>`},
+
+{sem:5,title:"Эмоциональные дисфункции",html:`
+<p><b>Триада здоровья Гудхарта</b> (1964): структурные, химические и психические факторы; нарушение одной стороны (первичное) ведёт к нарушению другой (вторичное).</p>
+<p>Инструменты: НЛП, зоны отражённой боли органов (VRP), техники с картинкой «Х» (гомолатеральный паттерн дезорганизует, гетеролатеральный — организует), билатеральные эмоциональные рефлексы Беннета на лобных буграх.</p>
+<h4>Быстрая коррекция воспоминаний</h4>
+<ol><li>Пациент держит ТЛ на эмоциональных буграх; простукиваем янские точки на голове, пока одна не отменит слабость ИМ.</li><li>Чаще всего — <b>ST-1</b>.</li><li>Простукивать <b>60–100 раз</b>, затем повторить тест.</li></ol>
+<p>Уменьшение эмоционального стресса: пациент думает о стрессовой ситуации, простукиваем ST-1 100 раз.</p>
+<h4>LQM — локализация, качество, память</h4>
+<p>Локализация боли и качество — соматосенсорная кора; память — височная доля. Пациент держит ТЛ на эмоциональных точках и фокусируется на боли; простукиваем янские точки 60–100 раз, пациент думает о возникновении боли.</p>
+<h4>Психологическая реверсия (Калахан)</h4>
+<p>Подсознание расходится с сознанием. Сильная ИМ слабеет на позитивную цель и остаётся сильной на негатив. Паттерн должен проявиться в двух провокациях. Если ИМ сильна и на позитив, и на негатив — цель ассоциирована со стрессом. Провокация: «Я хочу иметь хорошую жизнь» / «Я хочу быть несчастным»; «Я целиком и полностью принимаю себя со всеми недостатками». Коррекция — постукивание точек меридиана <b>тонкого кишечника (SI)</b> на руке, пока пациент фокусируется на позитивном.</p>`},
+
+{sem:5,title:"Меридианы",html:`
+<p>12 основных меридианов связаны по системе пяти элементов; энергия течёт по суточному ритму (например, лёгкие сильнее всего в 3–5 утра, слабее в 3–5 вечера).</p>
+<div class="tbl"><table><tr><th>Меридиан</th><th>Ассоциированные мышцы</th></tr>
+<tr><td>Лёгкие (LU)</td><td>Передняя зубчатая, дельтовидная, клюво-плечевая, диафрагма</td></tr>
+<tr><td>Толстый кишечник (LI)</td><td>Напрягатель широкой фасции, хамстринги, квадратная мышца поясницы</td></tr>
+<tr><td>Желудок (ST)</td><td>Флексоры и экстензоры шеи, ГКС, бицепс, ключичная порция БГМ, круглый пронатор, плечелучевая, супинатор, жевательная, височная, крыловидные</td></tr>
+<tr><td>Селезёнка (SP)</td><td>Широчайшая, трицепс, средняя и нижняя трапеция</td></tr>
+<tr><td>Сердце (HT)</td><td>Подлопаточная</td></tr><tr><td>Тонкий кишечник (SI)</td><td>Квадрицепс, мышцы живота</td></tr>
+<tr><td>Мочевой пузырь (BL)</td><td>Крестцово-остистая, передняя большеберцовая, длинная и короткая малоберцовые</td></tr>
+<tr><td>Почки (KI)</td><td>Поясничная, подвздошная, верхняя трапеция</td></tr>
+<tr><td>Перикард (CX)</td><td>Портняжная, нежная, большая и средняя ягодичные, аддукторы, грушевидная</td></tr>
+<tr><td>Тройной обогреватель (TH)</td><td>Малая круглая, подостная</td></tr>
+<tr><td>Желчный пузырь (GB)</td><td>Подколенная</td></tr><tr><td>Печень (LV)</td><td>Грудинная порция БГМ, ромбовидная</td></tr></table></div>
+<h4>Классификация</h4>
+<ul><li><b>Базовая</b>: один первичный (в избытке) — один вторичный (в недостатке), АМ в нормотонусе.</li>
+<li><b>Гипер 1</b>: гипотония АМ первичного, нормотонус АМ вторичного.</li><li><b>Гипер</b>: все АМ в гипотонусе (или гипертонусе с гипер 2).</li>
+<li><b>Мульти</b>: один первичный — несколько вторичных, АМ в нормотонусе.</li><li><b>Гипер мульти</b>: один первичный — несколько вторичных, АМ в гипо/гипертонусе.</li></ul>
+<h4>Диагностика</h4>
+<ul><li>Норма: проглаживание (не касаясь кожи) против хода меридиана ингибирует его АМ, по ходу — сразу усиливает.</li>
+<li>При дисфункции — гипотония или гипертонус АМ; ТЛ на сигнальную точку меняет ответ АМ.</li>
+<li>После лечения ноцицепторов или связок проверить <b>пул</b>: отводим касанием «лучами» от первичной или ставим 5 пальцев кисти на пупок. Гипотония ИМ только от одной кисти — возможна дисфункция меридиана; от обеих — дисфункция самой пупочной области; нет гипотонии — меридианы не вовлечены.</li>
+<li>ТЛ «+» пальцем на сигнальную точку → гипотония ИМ: первичный (в гиперфункции). ТЛ «−» пальцем → гипотония: вторичный (в недостатке).</li></ul>
+<h4>Точки тревоги</h4>
+<div class="tbl"><table><tr><th>Меридиан</th><th>Точка</th></tr>
+<tr><td>Лёгкие</td><td>LU1 — первое межреберье, 6 цуней от средней линии</td></tr><tr><td>Толстый кишечник</td><td>ST25 — уровень пупка, 2 цуня кнаружи</td></tr>
+<tr><td>Желудок</td><td>CV12 — 4 цуня выше пупка</td></tr><tr><td>Селезёнка-поджелудочная</td><td>LV13 — свободный конец XI ребра</td></tr>
+<tr><td>Сердце</td><td>CV14</td></tr><tr><td>Тонкий кишечник</td><td>CV4 — 3 цуня ниже пупка</td></tr><tr><td>Мочевой пузырь</td><td>CV3 — 4 цуня ниже пупка</td></tr>
+<tr><td>Почки</td><td>GB25 — свободный конец XII ребра</td></tr><tr><td>Печень</td><td>LV14 — шестое межреберье</td></tr><tr><td>Желчный пузырь</td><td>GB24 — седьмое межреберье</td></tr></table></div>
+<p>Лечение: одновременное постукивание над точками вовлечённых меридианов (первичного и вторичного) с точкой избыточного меридиана; ассоциированные точки BL (например BL13, BL15–BL28) — для второй части лечения.</p>`},
+
+{sem:5,title:"Моно- и мультизадачность",html:`
+<p>Обязательный компонент приёма, выполняется <b>после</b> лечения P-DTR. Проверяем, сколько движений пациент может выполнять одновременно: движения рук в разных векторах, затем добавляем движения шеи и счёт. Норма — в среднем <b>3–4 операции</b> одновременно.</p>
+<p>В монозадачности у пациента часто возникают новые дисфункции при минимальных воздействиях. Причины: травмы, операции, биохимия, пищевая непереносимость, эмоции.</p>`}
+];
+
+/* ================= КАРТОЧКИ ================= */
+const CARDS = [
+["Рецепторы прикосновения","Какой рецептор тонкого прикосновения адаптируется за доли секунды и чувствителен к низкочастотной вибрации?","Тельца Мейснера","Инкапсулированное окончание, волокно Aβ; безволосая кожа: пальцы, ладони, губы, веки."],
+["Рецепторы прикосновения","Размеры телец Мейснера?","100 × 50 мкм","Овальная форма, залегают поверхностно перпендикулярно коже."],
+["Рецепторы прикосновения","Какие рецепторы дают сначала сильный, затем слабый медленно адаптирующийся сигнал о непрерывном касании?","Диски Меркеля","Залегают в глубоких слоях эпителия на границе с соединительной тканью."],
+["Рецепторы прикосновения","Как называется группа дисков Меркеля под куполом кожи?","Тельце Пинкуса-Игго (Iggo Dome)","Иннервируется одним волокном Aβ, создаёт паттерн NWR."],
+["Рецепторы прикосновения","Какой паттерн ингибиции создаёт Iggo Dome?","NWR","Зона чрезвычайной чувствительности."],
+["Рецепторы прикосновения","Чем являются рецепторы грубого прикосновения?","Свободные нервные окончания, волокна C","Немиелинизированные, 0,5–2 мкм; боль, температура, зуд, грубое касание."],
+["Рецепторы прикосновения","Какой паттерн ингибиции создаёт дисфункция рецептора грубого касания?","PMRF",""],
+["Рецепторы прикосновения","Чем ингибируются рецепторы тонкого прикосновения?","Потиранием","Это механорецепторы."],
+["Рецепторы прикосновения","Чем подавляются рецепторы грубого прикосновения?","Локальным давлением","Это ноцицепторы, используют спиноталамические пути."],
+["Рецепторы прикосновения","Собственный стимул рецептора тонкого касания?","Касание предметом до 3 мм",""],
+["Рецепторы прикосновения","Анти-стимул рецептора грубого касания?","Глубокое давление (Пачини)","У тонкого касания анти-стимул — поверхностное протирание."],
+["Рецепторы прикосновения","Какой визуальный признак говорит о компенсации грубого касания спиногипоталамическим трактом?","Рост волос","Например, обильный рост волос на лице."],
+["Рецепторы прикосновения","Много родинок на одной стороне лица — на что указывает?","Дисфункция рецепторов тонкого касания","Невус как проявление компенсации."],
+["Рецепторы прикосновения","Какие дисфункции чаще вызывают состояние переключения?","Палео и грубое касание","Чаще, чем нео."],
+["Паттерны ингибиции","PMRF: какая гипотония?","Флексоры выше Th6 с одной стороны, экстензоры ниже Th6 с другой","Медленная продолжительная боль, C-волокна."],
+["Паттерны ингибиции","Таламический паттерн — что это?","Гипотония половины тела с одной стороны","При продолжительной стимуляции (перестимуляции) ноцицепторов."],
+["Паттерны ингибиции","Паттерн NWR / FRA — какой боли соответствует?","Быстрой боли","Нео, тонкое касание; Aδ-волокна."],
+["Паттерны ингибиции","Какой паттерн создаёт рецептор зуда?","NAR — рефлекс ноцицептивного приближения","Ингибиция на уровне нижней части продолговатого или спинного мозга."],
+["Паттерны ингибиции","Какой паттерн у медленного терморецептора?","PMRF","Быстрый — FRA / NWR."],
+["Гольджи и классификация","Что такое первичная дисфункция?","Основной дисфункциональный высокосигнальный рецептор",""],
+["Гольджи и классификация","Что такое основная вторичная дисфункция?","Основная компенсация первичной","Дисфункциональный компенсаторный рецептор, высокосигнальный."],
+["Гольджи и классификация","Что такое виртуальная вторичная дисфункция?","Дополнительная компенсация первичной",""],
+["Гольджи и классификация","Гипер 1: первичная и вторичная основная?","Первичная слабая, вторичная сильная","ИМ+ТЛ — сильная."],
+["Гольджи и классификация","Гипер 2: первичная, вторичная, третичная основные?","Все слабые","ИМ+ТЛ — сильная."],
+["Гольджи и классификация","Гипер 3: что с ИМ+ТЛ?","ТЛ на первичную — слабая, на вторичную — сильная","Первичная слабая / +ТЛ."],
+["Гольджи и классификация","Гипер 5: первичная?","Слабая / +ТЛ / +УТЛ",""],
+["Гольджи и классификация","Мульти: виртуальные вторичные?","Сильные","В мульти все колонки сильные."],
+["Гольджи и классификация","Какое правило работает даже для капсульных Гольджи?","«Золотое правило»",""],
+["Позиционные рецепторы","Где чаще всего находятся позиционные проприорецепторы?","В капсуле сустава и связках","Это рецепторы Гольджи."],
+["Позиционные рецепторы","Бессознательная дисфункция позиции: когда ингибируются мышцы?","Когда пациент думает о постороннем","В специфической позиции сустава."],
+["Позиционные рецепторы","Что усиливает мышцы при бессознательной дисфункции позиции?","Изменение позиции глаз","Сигнал идёт по спиномозжечковому тракту."],
+["Позиционные рецепторы","Какой спиномозжечковый путь не перекрещивается?","Задний путь Флексига","Через нижнюю мозжечковую ножку."],
+["Позиционные рецепторы","Какой путь дважды перекрещивается?","Передний путь Говерса","Через верхнюю мозжечковую ножку."],
+["Позиционные рецепторы","ТЛ на дистальную кость сустава при позиционной дисфункции…","Усиливает ингибированные мышцы","ТЛ меняет знак."],
+["Позиционные рецепторы","Пара позиционной дисфункции?","Гольджи / Гольджи","Первичная в тестируемом суставе, вторичная обычно в дистальном."],
+["Позиционные рецепторы","Когда заподозрить гипердисфункцию позиции?","Гипотония в самом начале движения",""],
+["Позиционные рецепторы","За что отвечает неоцеребеллум?","Тонкая моторика и речь","Палео — тонус и поза; архи — равновесие."],
+["Температура","Какой процент Aδ-окончаний у холодовых рецепторов?","85%","Ещё 15% — свободные окончания C."],
+["Температура","Тепловые рецепторы состоят в основном из…","Свободных окончаний C (85%)","Стимулируются выше 30 °C."],
+["Температура","Выше какой температуры срабатывают болевые рецепторы?","45 °C","И ниже 10 °C."],
+["Температура","На какой глубине холодовые рецепторы?","0,17 мм","Тепловые — 0,3 мм; холод ощущается раньше тепла."],
+["Температура","Сколько холодовых рецепторов в коже и слизистых?","Около 250 000",""],
+["Температура","Какая кожа наиболее чувствительна к температуре?","Кожа лица","Наименее — кожа нижних конечностей."],
+["Температура","Паттерн холодовой боли?","NWR / FRA","Быстрая, резкая; Aδ."],
+["Температура","Паттерн горячей боли?","PMRF","Медленная, жжение; C."],
+["Температура","Самая частая пара для холода?","Холод (NWR) + палео (PMRF), 85%",""],
+["Температура","Самая частая пара для тепла?","Тепло (PMRF) + нео (NWR), 85%",""],
+["Температура","Анти-стимул для рецепторов тепла и холода?","Глубокое давление (Пачини)",""],
+["Зуд и щекотка","Паттерн ингибиции щекотки?","NWR","Быстрая передача, неоспиноталамический путь."],
+["Зуд и щекотка","Стимул рецепторов зуда и щекотки?","Лёгкое проглаживание пальцами",""],
+["Зуд и щекотка","Нагревание кожи до 41 °C…","Блокирует зуд, но усиливает боль",""],
+["Зуд и щекотка","Сопутствующие симптомы дисфункции зуда и щекотки?","Кожные проблемы, избыток слизи, слабые АМ",""],
+["Проводящие пути","Как стимулировать визуальный спинотектальный тракт?","Перевести взгляд в сторону травмы",""],
+["Проводящие пути","Как стимулировать аудио-спинотектальный тракт?","Хлопок или щелчок в области травмы",""],
+["Проводящие пути","Провокация спиномезенцефалического тракта?","Подумать о боли","Путь связан с эмоциональным компонентом боли."],
+["Проводящие пути","Где заканчивается спинотектальный путь?","В верхних холмиках четверохолмия","Рефлекторный поворот головы и глаз к стимулу."],
+["Проводящие пути","Через какие ядра спиномезенцефалический путь связан с миндалиной?","Парабрахиальные (Кёлликера-Фюзе)",""],
+["Проводящие пути","С какими ноцицепторами пути не образуют пару?","С зудом и щекоткой",""],
+["Проводящие пути","Куда приходит осознанная информация от спиноталамических путей и задних столбов?","Задне-вентрально-латеральные ядра таламуса (PLV)",""],
+["Пищевая непереносимость","Антистимул при пищевой непереносимости?","Прополоскать рот чистой водой",""],
+["Пищевая непереносимость","Что чаще всего стоит за гипотонией после еды?","Ноцицепция на голове или шее","Также ядра мозга, рецепторы языка."],
+["VRP и органы","Мышца, ассоциированная с сердцем?","Подлопаточная",""],
+["VRP и органы","Мышца, ассоциированная с желчным пузырём?","Подколенная",""],
+["VRP и органы","Мышцы, ассоциированные с печенью?","Грудинная порция БГМ, ромбовидная",""],
+["VRP и органы","Мышцы, ассоциированные с почками?","Поясничная, подвздошная",""],
+["VRP и органы","Мышцы, ассоциированные с надпочечниками?","Портняжная, нежная, икроножная, камбаловидная, задняя большеберцовая",""],
+["VRP и органы","Мышцы, ассоциированные с лёгкими?","Передняя зубчатая, дельтовидная, клюво-плечевая",""],
+["VRP и органы","Мышца, ассоциированная с тимусом?","Подостная",""],
+["VRP и органы","Мышца, ассоциированная с щитовидной железой?","Малая круглая",""],
+["VRP и органы","Мышца, ассоциированная с паращитовидной железой?","Подниматель лопатки",""],
+["VRP и органы","Мышцы, ассоциированные с тонким кишечником?","Квадрицепс, мышцы живота",""],
+["VRP и органы","Мышцы, ассоциированные с толстым кишечником?","Хамстринги, квадратная мышца поясницы",""],
+["VRP и органы","С чем связаны зоны отражённой боли органов?","С эмбриогенезом органа",""],
+["VRP и органы","Нормальный ответ теста PILUS?","Гипотония пр. грушевидной, пр. подвздошной, лев. широчайшей, лев. верхней трапеции, пр. ГКС",""],
+["Краниальные нарушения","Чем по своей природе являются краниальные нарушения?","Дисфункциями органов Гольджи","Как категории таза; бывают капсульные и некапсульные."],
+["Краниальные нарушения","Что делает СБС на вдохе?","Флексия","На выдохе — экстензия."],
+["Краниальные нарушения","Поддерживаемое вдохом нарушение: что усиливает слабую АМ?","Задержка глубокого вдоха",""],
+["Краниальные нарушения","Вектор провокации сосцевидного отростка при нарушении, поддерживаемом вдохом?","Давление вперёд","При выдохе — давление назад."],
+["Краниальные нарушения","Пара рецепторов при нарушении, поддерживаемом выдохом?","Контралатеральный астерион и нёбно-клиновидный шов",""],
+["Краниальные нарушения","С каким состоянием ассоциирована дисфункция глабеллы?","Гипертензия","Диастолическое давление снижается на 10–20 мм рт. ст."],
+["Краниальные нарушения","ТЛ при дисфункции глабеллы?","Одновременное касание глабеллы и НЗВ",""],
+["Краниальные нарушения","Височная выпуклость: какие мышцы слабеют билатерально?","Ключичные порции большой грудной","Плюс флексоры шеи; гипохлоргидрия."],
+["Краниальные нарушения","Опускание теменной кости: какие мышцы слабые?","Глубокие флексоры шеи и ГКС",""],
+["Краниальные нарушения","Глаз кажется меньше на стороне поражения — какая дисфункция?","Внутренняя ротация лобной кости","Головная боль «за глазом»."],
+["Краниальные нарушения","Провокация наружной ротации лобной кости?","Потянуть центральный резец вниз и вперёд",""],
+["Краниальные нарушения","Какая дисфункция связана с гипофизом и эндокринными АМ?","Назосфеноид",""],
+["Краниальные нарушения","Дыхательный паттерн универсального нарушения черепа?","Дыхание через одну ноздрю",""],
+["Краниальные нарушения","Нёбный/крестовидный шов: какие мышцы слабеют?","Задние дельтовидные билатерально",""],
+["Краниальные нарушения","Какой шов связан с сахаром в питании и слабостью верхней трапеции?","Чешуйчатый",""],
+["Краниальные нарушения","Сколько костей в черепе?","23","7 непарных, 16 парных."],
+["ВНЧС","Какие мышцы закрывают рот?","Височная, жевательная, медиальная крыловидная, верхнее брюшко латеральной крыловидной",""],
+["ВНЧС","Какая мышца выдвигает челюсть вперёд (протрузия)?","Нижнее брюшко латеральной крыловидной",""],
+["ВНЧС","Ретрузия челюсти — какие мышцы?","Глубокие волокна жевательной и задняя порция височной",""],
+["ВНЧС","Щелчок при открывании ВНЧС указывает на…","Дисбаланс височной с наружной крыловидной и двубрюшной",""],
+["ВНЧС","Щелчок при закрывании ВНЧС указывает на…","Гипертонус латеральной крыловидной с жевательной и щёчной",""],
+["ВНЧС","Где пальцы при проверке мобильности ВНЧС?","В наружном слуховом проходе",""],
+["ВНЧС","Когда подозревать неврологический зуб?","Возвращающиеся гипотонии, гипотония после стоматолога или травмы рта",""],
+["Надпочечники","Фазы общего адаптационного синдрома Селье?","Тревога, сопротивление, истощение",""],
+["Надпочечники","4 категории стресса?","Физический, химический, эмоциональный, температурный",""],
+["Надпочечники","Триада хронического стресса?","Увеличение коры надпочечников, атрофия тимуса, язвы желудка и 12-перстной",""],
+["Надпочечники","Что вырабатывает клубочковая зона коры?","Альдостерон (минералокортикоиды)",""],
+["Надпочечники","Что вырабатывает мозговое вещество?","Адреналин и норадреналин",""],
+["Надпочечники","Недостаток кортизола — какая болезнь?","Болезнь Аддисона","Избыток — синдром Кушинга."],
+["Надпочечники","Как вернуть нормотонус при химической непереносимости?","Проба Вальсальвы",""],
+["Надпочечники","Признак фазы истощения?","Общая слабость после минимальной стимуляции сустава или сухожилия",""],
+["Надпочечники","Частые пары надпочечника?","Другой надпочечник, тимус, почка",""],
+["Эмоции и меридианы","Какую точку чаще всего простукивают при быстрой коррекции воспоминаний?","ST-1","60–100 раз."],
+["Эмоции и меридианы","Что значит LQM?","Локализация, качество, память",""],
+["Эмоции и меридианы","Кто описал психологическую реверсию?","Калахан",""],
+["Эмоции и меридианы","Точки какого меридиана используют при психологической реверсии?","Тонкого кишечника (SI)",""],
+["Эмоции и меридианы","Где находятся эмоциональные рефлексы Беннета?","На лобных буграх",""],
+["Эмоции и меридианы","Проглаживание против хода меридиана в норме…","Ингибирует его АМ","По ходу — усиливает."],
+["Эмоции и меридианы","ТЛ «+» пальцем на сигнальную точку даёт гипотонию ИМ — что это?","Первичный меридиан (в гиперфункции)","«−» пальцем — вторичный (в недостатке)."],
+["Эмоции и меридианы","Гипотония ИМ от 5 пальцев только одной кисти на пупке?","Возможна дисфункция меридиана","От обеих кистей — дисфункция пупочной области."],
+["Эмоции и меридианы","Мышца меридиана сердца?","Подлопаточная",""],
+["Эмоции и меридианы","Мышцы меридиана тройного обогревателя?","Малая круглая, подостная",""],
+["Эмоции и меридианы","Точка тревоги меридиана желудка?","CV12",""],
+["Эмоции и меридианы","Точка тревоги меридиана лёгких?","LU1",""],
+["Эмоции и меридианы","Норма мультизадачности?","3–4 операции одновременно","Тест после лечения P-DTR."]
+].map((c,i)=>({id:i,cat:c[0],q:c[1],a:c[2],d:c[3]}));
+
+/* ================= ОЗВУЧКА (Web Speech API) ================= */
+const TTS_OK = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const ICON_SPK = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const LAT = {A:"эй",B:"би",C:"си",D:"ди",E:"и",F:"эф",G:"джи",H:"эйч",I:"ай",J:"джей",K:"кей",L:"эл",M:"эм",N:"эн",O:"оу",P:"пи",Q:"кью",R:"ар",S:"эс",T:"ти",U:"ю",V:"ви",W:"дабл ю",X:"экс",Y:"уай",Z:"зед"};
+const NB = "(?<![А-Яа-яЁёA-Za-z])", NA = "(?![А-Яа-яЁёA-Za-z])";
+const ABBR = [
+  ["P-DTR","пи ди ти ар"],["Р-ОТК","пи ди ти ар"],["2ТЛ","двойная терапевтическая локализация"],
+  ["УТЛ","универсальная терапевтическая локализация"],["ТЛ П","терапевтическая локализация на первичную"],["ТЛ ВТ","терапевтическая локализация на вторичную"],
+  ["ТЛ","терапевтическая локализация"],["ИМ","индикаторная мышца"],["АМ","ассоциированные мышцы"],
+  ["СБС","сфено-базилярное сочленение"],["НЗВ","наружный затылочный выступ"],["ГКС","грудино-ключично-сосцевидная мышца"],
+  ["БГМ","большой грудной мышцы"],["ВНЧС","височно-нижнечелюстной сустав"],["ЧПС","чувство позиции сустава"],
+  ["СРК","синдром раздражённого кишечника"],["НС","нервная система"],["НЛП","эн эл пи"],["к/л","контралатеральной"],
+  ["Aβ","А-бета"],["Aδ","А-дельта"],["мкм","микрометров"],["мм рт. ст.","миллиметров ртутного столба"],["мм","миллиметра"],
+  ["Iggo Dome","Игго дом"],["не опред.","не определяется"],["пр.","правой"],["лев.","левой"],["осн.","основная"],["вирт.","виртуальная"]
+];
+function pron(t){
+  t = t.replace(/°\s?C/g," градусов").replace(/×/g," на ").replace(/→/g,", затем ").replace(/›/g," ").replace(/\+/g," плюс ").replace(/%/g," процентов");
+  ABBR.forEach(([a,b])=>{ t = t.replace(new RegExp(NB+a.replace(/[.*+?^${}()|[\]\\/]/g,"\\$&")+NA,"g"), b); });
+  t = t.replace(/Th\s?(\d+)/g,"тэ $1").replace(/(?<![А-Яа-яA-Za-z])T(\d+)/g,"тэ $1");
+  t = t.replace(/(?<![A-Za-z])([A-Z]{2,5})-?(\d*)(?![A-Za-z])/g,(m,l,d)=>l.split("").map(ch=>LAT[ch]||ch).join(" ")+(d?" "+d:""));
+  t = t.replace(/(?<![A-Za-zА-Яа-я])C(?![A-Za-zА-Яа-я])/g,"цэ");
+  t = t.replace(/\s*\/\s*/g,", ").replace(/\s+/g," ");
+  return t.trim();
+}
+function htmlToSpeech(html){
+  let s = html.replace(/<\/(li|p|h4|tr|div|ol|ul)>/gi,". ").replace(/<\/t[dh]>/gi,", ").replace(/<br\s*\/?>/gi,", ").replace(/<[^>]+>/g," ");
+  const ta = document.createElement("textarea"); ta.innerHTML = s; s = ta.value;
+  return s.replace(/\s+/g," ").replace(/\s*,\s*\./g,".").replace(/(\.\s*){2,}/g,". ").replace(/:\s*\./g,":").trim();
+}
+function chunkify(parts){
+  const out = [];
+  parts.forEach(p=>{
+    if(p==null||p==="") return;
+    if(typeof p==="object"){ out.push(p); return; }
+    pron(p).split(/(?<=[.!?;])\s+/).forEach(sen=>{
+      sen = sen.trim(); if(!sen || /^[.,;:\s]+$/.test(sen)) return;
+      while(sen.length>220){ let cut = sen.lastIndexOf(", ",220); if(cut<60) cut = sen.lastIndexOf(" ",220); if(cut<1) cut=220; out.push({text:sen.slice(0,cut+1)}); sen = sen.slice(cut+1).trim(); }
+      if(sen) out.push({text:sen});
+    });
+  });
+  return out;
+}
+const P = {tracks:[],ti:0,chunks:[],ci:0,state:"idle",tok:0,timer:null,u:null,voice:null,rate:+store_get("pdtr45_rate",1),tag:null};
+function store_get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function store_put(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function loadVoices(){
+  if(!TTS_OK) return;
+  const all = speechSynthesis.getVoices();
+  let ru = all.filter(v=>/^ru/i.test(v.lang));
+  const sel = $("#pVoice");
+  if(!ru.length){ sel.innerHTML = `<option value="">Голос по умолчанию</option>`; P.voice=null; return; }
+  const score = v => (/enhanced|premium|улучш/i.test(v.name)?4:0)+(/milena|милена|google/i.test(v.name)?2:0)+(v.localService?1:0);
+  ru.sort((a,b)=>score(b)-score(a));
+  const saved = store_get("pdtr45_voice","");
+  sel.innerHTML = ru.map(v=>`<option value="${esc(v.name)}">${esc(v.name.replace(/\s*\(.*?\)\s*/g," ").trim())}</option>`).join("");
+  P.voice = ru.find(v=>v.name===saved) || ru[0];
+  sel.value = P.voice.name;
+}
+function speakNext(retry){
+  const tok = ++P.tok;
+  if(P.state!=="playing") return;
+  if(P.ci>=P.chunks.length){ const t=P.tracks[P.ti]; t&&t.onEnd&&t.onEnd(); P.ti++; startTrack(); return; }
+  const c = P.chunks[P.ci];
+  if(c.act){ c.act(); P.ci++; speakNext(); return; }
+  if(c.pause){ P.timer = setTimeout(()=>{ if(tok===P.tok){ P.ci++; speakNext(); } }, c.pause/Math.max(P.rate,.8)); return; }
+  const u = new SpeechSynthesisUtterance(c.text);
+  u.lang = "ru-RU"; if(P.voice) u.voice = P.voice; u.rate = P.rate;
+  let started = false;
+  u.onstart = ()=>{ started = true; P.started = true; $("#pHelp").hidden = true; };
+  u.onend = ()=>{ if(tok===P.tok && P.state==="playing"){ P.ci++; speakNext(); } };
+  u.onerror = (e)=>{
+    if(tok!==P.tok || P.state!=="playing") return;
+    const err = e && e.error;
+    if(err==="interrupted" || err==="canceled"){ return; }
+    if(!started && (retry||0) < 2){ setTimeout(()=>{ if(tok===P.tok && P.state==="playing") speakNext((retry||0)+1); },300); return; }
+    if(!started){ $("#pHelp").hidden = false; pauseVoice(); return; }   /* браузер не дал говорить: не проматываем весь текст молча */
+    P.ci++; speakNext();
+  };
+  P.u = u;
+  try{ speechSynthesis.resume(); }catch(e){}
+  speechSynthesis.speak(u);
+  /* сторож: если речь не началась за 1,5 с — пробуем ещё раз, затем показываем подсказку */
+  clearTimeout(P.helpT);
+  P.helpT = setTimeout(()=>{
+    if(tok!==P.tok || P.state!=="playing" || started) return;
+    if((retry||0) < 2){ P.tok++; try{ speechSynthesis.cancel(); }catch(e){} setTimeout(()=>{ if(P.state==="playing") speakNext((retry||0)+1); },150); }
+    else { $("#pHelp").hidden = false; }
+  }, 1500);
+}
+function startTrack(){
+  if(P.ti>=P.tracks.length){ stopVoice(); return; }
+  const t = P.tracks[P.ti];
+  t.onStart && t.onStart();
+  P.chunks = chunkify(t.parts); P.ci = 0;
+  $("#pTitle").textContent = t.title; $("#pSub").textContent = t.sub || (P.tracks.length>1?`Трек ${P.ti+1} из ${P.tracks.length}`:"Озвучка");
+  $("#pNext").hidden = P.tracks.length<2;
+  speakNext();
+}
+function isSpeaking(){ try{ return speechSynthesis.speaking||speechSynthesis.pending; }catch(e){ return false; } }
+function hardCancel(){
+  try{ speechSynthesis.cancel(); }catch(e){}
+  /* iOS/Safari иногда не останавливается с первого раза — повторяем */
+  [150,400].forEach(ms=>setTimeout(()=>{ if(P.state!=="playing"){ try{ speechSynthesis.cancel(); }catch(e){} } },ms));
+}
+function haltSpeech(){ P.tok++; clearTimeout(P.timer); clearTimeout(P.helpT); hardCancel(); }
+function later(fn){ setTimeout(()=>{ if(P.state==="playing") fn(); },220); }
+function playVoice(tracks,tag){
+  if(!TTS_OK) return;
+  const was = isSpeaking();
+  P.tok++; clearTimeout(P.timer); clearTimeout(P.helpT);
+  if(was){ try{ speechSynthesis.cancel(); }catch(e){} }
+  cleanupTrack();
+  P.tracks = tracks; P.ti = 0; P.state = "playing"; P.tag = tag||null;
+  deckAudio = P.tag==="deck"; syncDeckBtn();
+  $("#player").hidden = false; document.body.classList.add("has-player"); $("#pPlay").textContent = "Пауза";
+  syncSayButtons();
+  startTrack();
+}
+function cleanupTrack(){ const t=P.tracks[P.ti]; t&&t.onEnd&&t.onEnd(); }
+function pauseVoice(){ if(P.state!=="playing") return; P.state="paused"; haltSpeech(); $("#pPlay").textContent="Продолжить"; }
+function resumeVoice(){ if(P.state!=="paused") return; P.state="playing"; $("#pPlay").textContent="Пауза"; speakNext(); }
+function skipVoice(){ if(P.state==="idle") return; P.state="paused"; haltSpeech(); cleanupTrack(); P.ti++; P.state="playing"; $("#pPlay").textContent="Пауза"; later(startTrack); }
+function stopVoice(){
+  P.state="idle"; haltSpeech(); if(P.ti<P.tracks.length) cleanupTrack();
+  P.tracks=[]; P.tag=null;
+  $("#player").hidden = true; document.body.classList.remove("has-player");
+  syncSayButtons(); deckAudio=false; syncDeckBtn();
+}
+function syncSayButtons(){
+  document.querySelectorAll("[data-say]").forEach(b=>b.classList.toggle("on",P.tag==="topic"+b.dataset.say));
+  const ra=$("#readAll"); if(ra){ ra.classList.toggle("on",P.tag==="all"); }
+}
+function topicTrack(i){
+  const t = TOPICS[i];
+  return {title:t.title, sub:`Семинар ${t.sem}`, parts:[t.title+".", htmlToSpeech(t.html)],
+    onStart(){ const d=document.querySelector(`details[data-ti="${i}"]`); if(d){ d.open=true; d.classList.add("reading"); if(P.tag==="all") d.scrollIntoView({behavior:"smooth",block:"start"}); } },
+    onEnd(){ const d=document.querySelector(`details[data-ti="${i}"]`); d&&d.classList.remove("reading"); }};
+}
+function unlockSpeech(e){
+  if(e && e.target && e.target.closest && e.target.closest("[data-say],[data-cs],#readAll,#audioDeck,#qsay,.flash,#pPlay,#autoVoice")){ removeEventListener("touchend",unlockSpeech,true); removeEventListener("click",unlockSpeech,true); return; }
+  try{ const u=new SpeechSynthesisUtterance(" "); u.volume=0; u.lang="ru-RU"; speechSynthesis.speak(u); }catch(e){}
+  removeEventListener("touchend",unlockSpeech,true); removeEventListener("click",unlockSpeech,true);
+}
+function initTTS(){
+  if(!TTS_OK){
+    ["#readAll","#autoVoice","#audioDeck"].forEach(s=>{const el=$(s); if(el) el.hidden=true;});
+    $("#v-spravochnik .tools").insertAdjacentHTML("afterend",`<p class="nosupport">Этот браузер не поддерживает синтез речи. Откройте приложение в Safari или Chrome.</p>`);
+    return;
+  }
+  loadVoices(); speechSynthesis.onvoiceschanged = loadVoices;
+  addEventListener("touchend",unlockSpeech,true); addEventListener("click",unlockSpeech,true);
+  $("#pRate").value = String(P.rate);
+  $("#pRate").addEventListener("change",e=>{ P.rate=+e.target.value; store_put("pdtr45_rate",P.rate); if(P.state==="playing"){ P.state="paused"; haltSpeech(); P.state="playing"; later(speakNext); } });
+  $("#pVoice").addEventListener("change",e=>{ P.voice = speechSynthesis.getVoices().find(v=>v.name===e.target.value)||null; store_put("pdtr45_voice",e.target.value); if(P.state==="playing"){ P.state="paused"; haltSpeech(); P.state="playing"; later(speakNext); } });
+  $("#pPlay").addEventListener("click",()=>P.state==="playing"?pauseVoice():resumeVoice());
+  $("#pStop").addEventListener("click",stopVoice);
+  $("#pNext").addEventListener("click",skipVoice);
+  $("#ref").addEventListener("click",e=>{
+    const b = e.target.closest("[data-say]"); if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const i = +b.dataset.say;
+    if(P.tag==="topic"+i){ stopVoice(); return; }
+    playVoice([topicTrack(i)],"topic"+i);
+  });
+  $("#readAll").addEventListener("click",()=>{
+    if(P.tag==="all"){ stopVoice(); return; }
+    const ids=[...document.querySelectorAll("#ref details[data-ti]")].map(d=>+d.dataset.ti);
+    if(ids.length) playVoice(ids.map(topicTrack),"all");
+  });
+  addEventListener("pagehide",()=>{ if(P.state!=="idle") stopVoice(); try{speechSynthesis.cancel()}catch(e){} });
+  addEventListener("hashchange",()=>{ if(P.tag==="quiz"||P.tag==="card") stopVoice(); });
+}
+
+/* ================= утилиты ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const store={get(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CATS=[...new Set(CARDS.map(c=>c.cat))];
+
+/* ================= навигация ================= */
+const VIEWS=["spravochnik","kartochki","test","shemy"];
+function route(){
+  let v=location.hash.slice(1); if(!VIEWS.includes(v)) v="spravochnik";
+  VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
+  document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+addEventListener("hashchange",route);
+
+/* ================= справочник ================= */
+let sem="all";
+function highlight(html,q){
+  if(!q) return html;
+  const re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+  return html.replace(/>([^<]+)</g,(m,t)=>">"+t.replace(re,"<mark>$1</mark>")+"<");
+}
+function renderRef(){
+  const q=$("#q").value.trim().toLowerCase();
+  const strip=h=>h.replace(/<[^>]+>/g," ").toLowerCase();
+  let out="", n=0;
+  [4,5].forEach(s=>{
+    if(sem!=="all"&&+sem!==s) return;
+    const list=TOPICS.map((t,i)=>({...t,i})).filter(t=>t.sem===s&&(!q||t.title.toLowerCase().includes(q)||strip(t.html).includes(q)));
+    if(!list.length) return;
+    n+=list.length;
+    out+=`<div class="sem-h"><h2>Семинар ${s}</h2><span class="count">${list.length} тем</span></div>`;
+    list.forEach((t,k)=>{
+      out+=`<details class="topic" data-ti="${t.i}"${q?" open":""}><summary><span class="num">${s}.${String(k+1).padStart(2,"0")}</span><span class="t">${highlight(esc(t.title),"")}</span>${TTS_OK?`<button class="say icon" data-say="${t.i}" aria-label="Слушать тему «${esc(t.title)}»" title="Слушать">${ICON_SPK}</button>`:""}<span class="arr" aria-hidden="true">›</span></summary><div class="body">${highlight(t.html,q)}</div></details>`;
+    });
+  });
+  $("#ref").innerHTML=n?out:`<p class="empty">Ничего не найдено. Попробуйте другое слово: например, «Пачини» или «ноздря».</p>`;
+}
+$("#q").addEventListener("input",renderRef);
+document.querySelectorAll("[data-sem]").forEach(b=>b.addEventListener("click",()=>{
+  sem=b.dataset.sem; document.querySelectorAll("[data-sem]").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderRef();
+}));
+
+/* ================= карточки ================= */
+let known=store.get("pdtr45_known",{}); // id -> 1 (сильная) / 0 (слабая)
+let deck=[], pos=0, onlyWeak=false;
+function fillSelect(sel){sel.innerHTML=`<option value="all">Все темы (${CARDS.length})</option>`+CATS.map(c=>`<option value="${esc(c)}">${esc(c)} (${CARDS.filter(x=>x.cat===c).length})</option>`).join("")}
+fillSelect($("#cat")); fillSelect($("#qcat"));
+function pool(cat){return CARDS.filter(c=>cat==="all"||c.cat===cat)}
+function buildDeck(){
+  const p=pool($("#cat").value);
+  deck=shuffle(p.filter(c=>onlyWeak?known[c.id]===0:known[c.id]!==1));
+  pos=0; renderCard();
+}
+function renderStats(){
+  const p=pool($("#cat").value), s=p.filter(c=>known[c.id]===1).length, w=p.filter(c=>known[c.id]===0).length, t=p.length;
+  $("#stats").innerHTML=`<span>Сильные <b>${s}</b></span><span>Слабые <b>${w}</b></span><span>Не проверено <b>${t-s-w}</b></span><span>Всего <b>${t}</b></span>`;
+  $("#bar").innerHTML=`<i style="width:${s/t*100}%;background:var(--strong)"></i><i style="width:${w/t*100}%;background:var(--weak)"></i>`;
+}
+function renderCard(){
+  renderStats();
+  const box=$("#cardbox");
+  if(pos>=deck.length){
+    box.innerHTML=`<div class="qcard"><p class="q">${deck.length?"Колода пройдена.":(onlyWeak?"Слабых карточек в этой теме нет.":"Все карточки темы отмечены как сильные.")}</p>
+    <div class="row"><button class="btn primary" id="again">Перемешать и начать снова</button><button class="btn" id="reset">Сбросить прогресс темы</button></div></div>`;
+    $("#again").onclick=buildDeck;
+    $("#reset").onclick=()=>{pool($("#cat").value).forEach(c=>delete known[c.id]);store.set("pdtr45_known",known);buildDeck()};
+    return;
+  }
+  const c=deck[pos];
+  box.innerHTML=`<div class="flash" id="flash" role="button" tabindex="0" aria-label="Перевернуть карточку">
+    <div class="flash-in">
+      <div class="face"><div class="top"><span class="label">${esc(c.cat)} · ${pos+1} из ${deck.length}</span>${TTS_OK?`<button class="say icon" data-cs="q" aria-label="Прочитать вопрос">${ICON_SPK}</button>`:""}</div><div class="q">${esc(c.q)}</div><div class="hint">Нажмите, чтобы увидеть ответ</div></div>
+      <div class="face back"><div class="top"><span class="label">Ответ</span>${TTS_OK?`<button class="say icon" data-cs="a" aria-label="Прочитать ответ">${ICON_SPK}</button>`:""}</div><div class="a">${esc(c.a)}</div>${c.d?`<div class="d">${esc(c.d)}</div>`:""}<div class="hint">${esc(c.q)}</div></div>
+    </div></div>
+    <div class="verdict"><button class="btn weak" id="bw">Слабая<small>повторить</small></button><button class="btn strong" id="bs">Сильная<small>знаю</small></button></div>
+    <div class="row"><button class="linkbtn" id="skip">Пропустить</button></div>`;
+  const f=$("#flash");
+  const sayQ=()=>playVoice([{title:"Вопрос",sub:c.cat,parts:[c.q]}],"card");
+  const sayA=()=>playVoice([{title:"Ответ: "+c.a,sub:c.cat,parts:["Ответ. "+c.a+".",c.d]}],"card");
+  const flip=()=>{f.classList.toggle("flipped"); if(autoVoice&&!deckAudio){ f.classList.contains("flipped")?sayA():sayQ(); }};
+  f.onclick=e=>{ const b=e.target.closest("[data-cs]"); if(b){ e.stopPropagation(); b.dataset.cs==="q"?sayQ():sayA(); return; } flip(); };
+  f.onkeydown=e=>{if(e.target===f&&(e.key===" "||e.key==="Enter")){e.preventDefault();flip()}};
+  const mark=v=>{known[c.id]=v;store.set("pdtr45_known",known);if(v===0&&!onlyWeak)deck.push(c);pos++;renderCard()};
+  $("#bw").onclick=()=>mark(0); $("#bs").onclick=()=>mark(1); $("#skip").onclick=()=>{pos++;renderCard()};
+  if(booted&&autoVoice&&!deckAudio&&TTS_OK) sayQ();
+}
+let booted=false;
+let autoVoice=store.get("pdtr45_auto",false), deckAudio=false;
+function syncDeckBtn(){ const b=$("#audioDeck"); if(!b) return; b.classList.toggle("on",deckAudio); b.lastChild.textContent=deckAudio?"Остановить аудиоповторение":"Аудиоповторение"; }
+$("#autoVoice").setAttribute("aria-pressed",autoVoice);
+$("#autoVoice").addEventListener("click",e=>{autoVoice=!autoVoice;store.set("pdtr45_auto",autoVoice);e.currentTarget.setAttribute("aria-pressed",autoVoice);if(!autoVoice&&P.tag==="card")stopVoice();});
+$("#audioDeck").addEventListener("click",()=>{
+  if(deckAudio){ stopVoice(); return; }
+  if(pos>=deck.length) buildDeck();
+  if(!deck.length) return;
+  const start=pos, tracks=deck.slice(start).map((c,k)=>({
+    title:c.q, sub:`Аудиоповторение · ${start+k+1} из ${deck.length}`,
+    parts:[c.q,{pause:4000},{act(){const f=$("#flash"); f&&f.classList.add("flipped");}},"Ответ. "+c.a+".",c.d,{pause:1800}],
+    onStart(){ pos=start+k; renderCard(); }
+  }));
+  playVoice(tracks,"deck"); deckAudio=true; syncDeckBtn();
+});
+$("#cat").addEventListener("change",buildDeck);
+$("#onlyWeak").addEventListener("click",e=>{onlyWeak=!onlyWeak;e.currentTarget.setAttribute("aria-pressed",onlyWeak);buildDeck()});
+
+/* ================= тест ================= */
+let quiz=null;
+function startQuiz(){
+  const p=pool($("#qcat").value);
+  const qs=shuffle(p).slice(0,Math.min(10,p.length)).map(c=>{
+    const same=shuffle(CARDS.filter(x=>x.cat===c.cat&&x.a!==c.a));
+    const other=shuffle(CARDS.filter(x=>x.cat!==c.cat&&x.a!==c.a));
+    const opts=[];[...same,...other].forEach(x=>{if(opts.length<3&&!opts.includes(x.a))opts.push(x.a)});
+    return {c,opts:shuffle([c.a,...opts]),pick:null};
+  });
+  quiz={qs,i:0}; renderQuiz();
+}
+function renderQuiz(){
+  const box=$("#quizbox");
+  if(!quiz){box.innerHTML="";return}
+  if(quiz.i>=quiz.qs.length){
+    const ok=quiz.qs.filter(x=>x.pick===x.c.a).length;
+    box.innerHTML=`<div class="qcard"><span class="label">Результат</span><div class="res">${ok} / ${quiz.qs.length}</div>
+    <p>${ok/quiz.qs.length>=.8?"Сильный ответ. Тема усвоена.":"Есть слабые места — повторите их в карточках."}</p>
+    <div class="row"><button class="btn primary" id="qagain">Ещё 10 вопросов</button></div>
+    <ul class="reslist">${quiz.qs.map(x=>`<li class="${x.pick===x.c.a?"okl":"badl"}"><b>${esc(x.c.q)}</b><br>${x.pick===x.c.a?"Верно: ":"Правильно: "}${esc(x.c.a)}${x.pick!==x.c.a?`<br><span style="color:var(--muted)">Ваш ответ: ${esc(x.pick)}</span>`:""}</li>`).join("")}</ul></div>`;
+    $("#qagain").onclick=startQuiz; return;
+  }
+  const x=quiz.qs[quiz.i];
+  box.innerHTML=`<div class="qcard"><div class="face-top" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="label">${esc(x.c.cat)} · вопрос ${quiz.i+1} из ${quiz.qs.length}</span>${TTS_OK?`<button class="say" id="qsay">${ICON_SPK}Прочитать</button>`:""}</div><div class="q">${esc(x.c.q)}</div>
+  <div class="opts">${x.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+  <div id="qnext"></div></div>`;
+  const qs=$("#qsay"); if(qs) qs.onclick=()=>playVoice([{title:"Вопрос "+(quiz.i+1),sub:"Тест",parts:[x.c.q,{pause:500},"Варианты ответа.",...x.opts.map((o,k)=>`${["Первый","Второй","Третий","Четвёртый"][k]} вариант — ${o}.`)]}],"quiz");
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(x.pick!==null) return;
+    x.pick=x.opts[+b.dataset.k];
+    if(P.tag==="quiz") stopVoice();
+    box.querySelectorAll(".opt").forEach(o=>{o.disabled=true;const v=x.opts[+o.dataset.k];if(v===x.c.a)o.classList.add("ok");else if(o===b)o.classList.add("bad")});
+    $("#qnext").innerHTML=`${x.c.d?`<p class="d" style="color:var(--muted);margin:12px 0 0">${esc(x.c.d)}</p>`:""}<div class="row"><button class="btn primary" id="qn">${quiz.i+1<quiz.qs.length?"Дальше":"Показать результат"}</button></div>`;
+    $("#qn").onclick=()=>{quiz.i++;renderQuiz()}; $("#qn").focus();
+  });
+}
+$("#qstart").addEventListener("click",startQuiz);
+
+/* ================= СХЕМЫ ================= */
+const SCH = {
+skin:{
+ free:{t:"Свободные нервные окончания",tag:"грубое прикосновение · ноцицептор",h:`<p>Рецептор <b>грубого прикосновения</b>, а также боли, температуры, зуда и щекотки. Немиелинизированные волокна <b>типа C</b>, 0,5–2 мкм. Лежат в сосочковом слое дермы и эпидермисе.</p>
+<ul><li>Паттерн ингибиции: <b>PMRF</b></li><li>Собственный стимул: касание предметом до 3 мм, укол острым, температура</li><li>Противоположный стимул: поверхностное протирание</li><li>Анти-стимул: <b>глубокое давление (Пачини)</b></li></ul>
+<p>Признак компенсации спиногипоталамическим трактом — рост волос на коже.</p>`},
+ meissner:{t:"Тельце Мейснера",tag:"тонкое прикосновение · механорецептор",h:`<p>Инкапсулированное окончание, волокно <b>Aβ</b>, 100×50 мкм. Адаптируется за доли секунды: чувствует движение предмета по коже и низкочастотную вибрацию.</p>
+<ul><li>Где: безволосая кожа — пальцы, ладони, стопы, губы, веки</li><li>Ингибируется <b>потиранием</b></li><li>Собственный стимул: касание предметом до 3 мм</li><li>Анти-стимул: поверхностное протирание</li></ul>`},
+ merkel:{t:"Диски Меркеля",tag:"тонкое прикосновение · механорецептор",h:`<p>Расширенная терминаль дендрита у клетки Меркеля в базальном слое эпидермиса. Волокно <b>Aβ</b>. Сначала сильный, затем слабый <b>медленно адаптирующийся</b> сигнал — непрерывное касание и давление.</p>
+<p>Группа дисков под куполом кожи — <b>тельце Пинкуса-Игго (Iggo Dome)</b>, создаёт паттерн <b>NWR</b>.</p>`},
+ hair:{t:"Рецептор волосяного фолликула",tag:"общая физиология",h:`<p>Нервные волокна оплетают корень волоса и реагируют на его отклонение — лёгкое касание волосистой кожи.</p>
+<p>В P-DTR важна связь с волосами: обильный рост волос на участке кожи — визуальный признак компенсации дисфункции <b>грубого касания</b> спиногипоталамическим трактом.</p>`},
+ ruffini:{t:"Тельце Руффини",tag:"давление · растяжение",h:`<p>Веретенообразное окончание в дерме. На рисунке методички подписано как рецептор <b>давления</b>. Медленно адаптируется, чувствует растяжение кожи (общая физиология).</p>`},
+ pacini:{t:"Тельце Пачини",tag:"вибрация · глубокое давление",h:`<p>Крупное «луковичное» тельце в подкожной клетчатке, быстро адаптируется, чувствует <b>вибрацию</b> и глубокое давление.</p>
+<p>В P-DTR <b>глубокое давление (Пачини)</b> — анти-стимул для ноцицепторов: грубого касания, тепла, холода, зуда, щекотки. Если давление на зону травмы меняет ответ гипотоничных мышц — там возможен дисфункциональный ноцицептор.</p>`}
+},
+skull:{
+ coronal:{t:"Венечный шов",tag:"лобная — теменные",h:`<p>Зубчатый шов между лобной и теменными костями.</p><ul><li>Одна из зон рецепторов при <b>внутренней ротации лобной кости</b> (вместе с крестовидным, скуловыми, нёбно-основным и крыловидным).</li><li>На вдохе метопический шов лобной кости движется во внутреннюю ротацию.</li></ul>`},
+ sagittal:{t:"Сагиттальный шов",tag:"между теменными",h:`<p>Соединяет правую и левую теменные кости. <b>На вдохе расходится латерально.</b></p><ul><li>Провокация: раздвинуть сагиттальный шов.</li><li>Рецептор обычно первичен здесь.</li><li>Пары: верхнечелюстные швы ниже носа и во рту, подбородочный шов (симфиз нижней челюсти).</li></ul>`},
+ lambdoid:{t:"Лямбдовидный шов",tag:"теменные — затылочная",h:`<p>Шов между затылочной и теменными костями.</p><ul><li>Часто связан с <b>синдромом закрытого илеоцекального клапана</b>; может быть обусловлен жирами в диете.</li><li>Провокация: раздвигаем или сближаем затылочную и теменную кости; одна из фаз дыхания отменяет ответ.</li><li>Зона ТЛ при универсальном нарушении черепа.</li></ul>`},
+ squamous:{t:"Чешуйчатый шов",tag:"височная — теменная",h:`<p>Шов между чешуёй височной кости и теменной (на виде сверху — по боковому краю).</p><ul><li>Слабость <b>верхней трапеции</b>, иногда дельтовидных.</li><li>Часто начало или конец длинной кинематической цепи; головная боль.</li><li>Связь с избытком <b>сахара</b> в питании.</li><li>Вдоль него — ТЛ при опускании теменной кости.</li></ul>`},
+ glabella:{t:"Глабелла",tag:"точка между бровями",h:`<p>Дисфункция глабеллы ассоциирована с <b>гипертензией</b>: после коррекции диастолическое давление часто сразу снижается на 10–20 мм рт. ст.</p><ul><li>Провокация: надавить навстречу глабеллу и НЗВ.</li><li>ТЛ: одновременное касание глабеллы и НЗВ.</li><li>Капсульные Гольджи. Дыхание: глубокий долгий вдох → ИМ с УТЛ слабеет.</li><li>Пары: НЗВ, верхние шейные позвонки, средняя линия или верхушка крестца.</li></ul>`},
+ inion:{t:"Наружный затылочный выступ (НЗВ)",tag:"затылок",h:`<p>Пара для глабеллы: провокация и ТЛ выполняются одновременно на глабеллу и НЗВ. Надкостница затылка обычно первична при <b>универсальном нарушении черепа</b>.</p>`},
+ asterion:{t:"Астерион",tag:"стык лямбдовидного и сосцевидных швов",h:`<p>Точка сзади-сбоку, где сходятся лямбдовидный, теменно-сосцевидный и затылочно-сосцевидный швы.</p><ul><li>При нарушении, <b>поддерживаемом выдохом</b>: пара рецепторов — астерион на <b>контралатеральной</b> стороне и нёбно-клиновидный шов.</li><li>Зона ТЛ при универсальном нарушении черепа.</li></ul>`}
+},
+body:{
+ pmrf:{t:"PMRF",tag:"медленная продолжительная боль · C-волокна",h:`<p>Ponto-medullary reticular formation. <b>Гипотония флексоров выше Th6 с одной стороны</b> и <b>экстензоров ниже Th6 с другой</b>.</p><p>Рецепторы: палео, грубое касание, тепло (обычно), зуд по C-волокнам. Переключите сторону кнопкой «Сторона».</p>`},
+ thal:{t:"Таламический паттерн",tag:"перестимуляция ноцицепторов",h:`<p><b>Гипотония половины тела</b> с одной стороны. Возникает при продолжительной стимуляции ноцицепторов, при перестимуляции нео и палео.</p>`},
+ total:{t:"Тотальная гипотония",tag:"глобальный ответ",h:`<p>Ослаблены все мышцы. Бывает при перестимуляции нео и палео (вместо таламического ответа), при пищевой непереносимости — проверьте антистимул: прополоскать рот чистой водой.</p>`},
+ nwr:{t:"NWR / FRA",tag:"быстрая боль · Aδ-волокна",h:`<p>Nociception withdrawal reflex / flexor reflex afferent — рефлекс <b>отдёргивания</b>, паттерн быстрой боли.</p><p>Рецепторы: нео, тонкое касание, холод (обычно), щекотка, Iggo Dome. Распределение гипотонии зависит от места стимула, поэтому на фигуре не закрашено.</p>`},
+ nar:{t:"NAR",tag:"зуд",h:`<p>Nociceptive approach reflex — <b>рефлекс приближения</b> к источнику, противоположен отдёргиванию. Ингибиция на уровне нижней части продолговатого или спинного мозга. Создаёт рецептор <b>зуда</b>.</p>`}
+}};
+const SCH_TITLES={skin:"Рецепторы кожи",body:"Паттерны ингибиции",temp:"Тепло и холод",skull:"Череп",clock:"Часы меридианов",match:"Мышца — орган"};
+function infoHTML(d){ return `<div class="info-h"><div><b>${d.t}</b><span class="label">${d.tag||""}</span></div>${TTS_OK?`<button class="say" data-info-say>${ICON_SPK}Слушать</button>`:""}</div>${d.h}`; }
+function setInfo(id,d,hot,key){
+  const box=$("#info-"+id); box.innerHTML=infoHTML(d); box._d=d;
+  if(hot){ document.querySelectorAll(`[data-panel="${id}"] .hot`).forEach(g=>g.classList.toggle("sel",g.dataset.k===key)); }
+}
+document.querySelectorAll(".info").forEach(box=>box.addEventListener("click",e=>{
+  if(!e.target.closest("[data-info-say]")||!box._d) return;
+  playVoice([{title:box._d.t,sub:"Схемы",parts:[box._d.t+".",htmlToSpeech(box._d.h)]}],"scheme");
+}));
+/* переключение схем */
+let curSch="skin";
+function showSch(k){
+  curSch=k;
+  document.querySelectorAll("[data-sch]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sch===k));
+  document.querySelectorAll(".sch").forEach(p=>p.hidden=p.dataset.panel!==k);
+  if(k==="clock") drawClock();
+}
+document.querySelectorAll("[data-sch]").forEach(b=>b.addEventListener("click",()=>showSch(b.dataset.sch)));
+/* кликабельные зоны: кожа и череп */
+["skin","skull"].forEach(id=>{
+  document.querySelectorAll(`[data-panel="${id}"] .hot`).forEach(g=>{
+    const go=()=>setInfo(id,SCH[id][g.dataset.k],true,g.dataset.k);
+    g.addEventListener("click",go); g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+  });
+});
+setInfo("skin",{t:"Нажмите на рецептор",tag:"6 рецепторов кожи",h:"<p>На разрезе кожи: свободные окончания, тельце Мейснера, диски Меркеля, рецептор волосяного фолликула, тельце Руффини и тельце Пачини. Нажмите на любой, чтобы увидеть волокно, адаптацию и P-DTR характеристики.</p>"});
+setInfo("skull",{t:"Нажмите на шов или точку",tag:"вид сверху",h:"<p>Швы: венечный, сагиттальный, лямбдовидный, чешуйчатый (пунктир по краю). Точки: глабелла, наружный затылочный выступ, астерион.</p>"});
+
+/* паттерны ингибиции */
+let pat="pmrf", side="R";
+function drawBody(){
+  const o=side==="R"?"L":"R";
+  ["RU","LU","RL","LL"].forEach(r=>{ const g=$("#rg-"+r); g.classList.remove("w","e","a"); });
+  if(pat==="pmrf"){ $("#rg-"+side+"U").classList.add("w"); $("#rg-"+o+"L").classList.add("e"); }
+  if(pat==="thal"){ $("#rg-"+side+"U").classList.add("a"); $("#rg-"+side+"L").classList.add("a"); }
+  if(pat==="total"){ ["RU","LU","RL","LL"].forEach(r=>$("#rg-"+r).classList.add("a")); }
+  document.querySelectorAll("[data-pat]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pat===pat));
+  $("#patSide").textContent="Сторона: "+(side==="R"?"правая":"левая");
+  $("#patSide").disabled = !(pat==="pmrf"||pat==="thal");
+  const d=SCH.body[pat], extra = pat==="pmrf" ? `<p class="note">Сейчас: флексоры выше Th6 <b>${side==="R"?"справа":"слева"}</b>, экстензоры ниже Th6 <b>${side==="R"?"слева":"справа"}</b>.</p>` : pat==="thal" ? `<p class="note">Сейчас: гипотония <b>${side==="R"?"правой":"левой"}</b> половины тела.</p>`:"";
+  setInfo("body",{t:d.t,tag:d.tag,h:d.h+extra});
+}
+document.querySelectorAll("[data-pat]").forEach(b=>b.addEventListener("click",()=>{pat=b.dataset.pat;drawBody()}));
+$("#patSide").addEventListener("click",()=>{side=side==="R"?"L":"R";drawBody()});
+
+/* температура */
+const TX=t=>30+t/60*310, TY=v=>160-v*125;
+const TCURVES=[
+  {k:"cp",n:"Холодовой болевой",f:t=>Math.max(0,Math.min(1,(10-t)/8)),c:"tc-cp"},
+  {k:"c", n:"Холодовой рецептор",f:t=>(t<5||t>40)?0:Math.exp(-((t-25)**2)/(2*7*7)),c:"tc-c"},
+  {k:"w", n:"Тепловой рецептор",f:t=>(t<30||t>48)?0:Math.exp(-((t-41)**2)/(2*4*4)),c:"tc-w"},
+  {k:"hp",n:"Тепловой болевой",f:t=>Math.max(0,Math.min(1,(t-45)/10)),c:"tc-hp"}];
+const ZONES=[[0,10,"ледяной холод"],[10,20,"холодно"],[20,30,"прохладно"],[30,36,"комфорт"],[36,45,"тепло"],[45,60,"горячо, боль"]];
+function drawTempBase(){
+  let s=`<rect x="30" y="20" width="310" height="140" class="t-plot"/>`;
+  ZONES.forEach(([a,b,n],i)=>{ s+=`<rect x="${TX(a)}" y="20" width="${TX(b)-TX(a)}" height="140" class="t-zone z${i}"/>`; });
+  [0,10,20,30,40,50,60].forEach(t=>{ s+=`<line x1="${TX(t)}" y1="160" x2="${TX(t)}" y2="165" class="t-axis"/><text x="${TX(t)}" y="178" class="sk-lbl" text-anchor="middle">${t}°</text>`; });
+  s+=`<line x1="30" y1="160" x2="340" y2="160" class="t-axis"/><text x="30" y="194" class="sk-lbl">импульсов в секунду ↑ · температура →</text>`;
+  TCURVES.forEach(c=>{ let p=[]; for(let t=0;t<=60;t+=0.5) p.push(`${TX(t).toFixed(1)},${TY(c.f(t)).toFixed(1)}`); s+=`<polyline points="${p.join(" ")}" class="t-curve ${c.c}"/>`; });
+  s+=`<g id="tMark"><line y1="20" y2="160" class="t-mark"/><text y="14" class="sk-lbl t-marklbl" text-anchor="middle"></text></g>`;
+  $("#tempSvg").innerHTML=s;
+}
+function drawTemp(){
+  const t=+$("#tRange").value; $("#tVal").textContent=t;
+  const m=$("#tMark"); m.querySelector("line").setAttribute("x1",TX(t)); m.querySelector("line").setAttribute("x2",TX(t));
+  const lbl=m.querySelector("text"); lbl.setAttribute("x",Math.min(318,Math.max(52,TX(t)))); const z=ZONES.find(([a,b])=>t>=a&&t<b)||ZONES[5]; lbl.textContent=z[2];
+  const act=TCURVES.map(c=>({...c,v:c.f(t)})).filter(c=>c.v>0.08).sort((a,b)=>b.v-a.v);
+  const desc={cp:"резкая боль, Aδ (быстрая) — паттерн NWR",c:"Aδ 85% + C 15%, на глубине 0,17 мм — паттерн обычно NWR",w:"C 85% + Aδ 15%, на глубине 0,3 мм — паттерн обычно PMRF",hp:"жгучая медленная боль, C — паттерн PMRF"};
+  const h=`<p>Ощущение: <b>${z[2]}</b>.</p>`+(act.length?`<ul>${act.map(c=>`<li><b>${c.n}</b> — активность ${Math.round(c.v*100)}%. ${desc[c.k]}.</li>`).join("")}</ul>`:"<p>Терморецепторы почти молчат.</p>")+
+   `<p class="note">Анти-стимул для рецепторов тепла и холода — глубокое давление (Пачини). Частые пары: холод (NWR) + палео — 85%, тепло (PMRF) + нео — 85%.</p>`;
+  setInfo("temp",{t:`${t} °C`,tag:"активность терморецепторов (схема)",h});
+}
+drawTempBase(); $("#tRange").addEventListener("input",drawTemp);
+
+/* часы меридианов */
+const MER=[
+ {c:"LU",n:"Лёгкие",h:3,el:"metal",m:"передняя зубчатая, дельтовидная, клюво-плечевая, диафрагма",a:"LU1"},
+ {c:"LI",n:"Толстый кишечник",h:5,el:"metal",m:"напрягатель широкой фасции, хамстринги, квадратная мышца поясницы",a:"ST25"},
+ {c:"ST",n:"Желудок",h:7,el:"earth",m:"флексоры и экстензоры шеи, ГКС, бицепс, ключичная порция БГМ, жевательные",a:"CV12"},
+ {c:"SP",n:"Селезёнка",h:9,el:"earth",m:"широчайшая, трицепс, средняя и нижняя трапеция",a:"LV13"},
+ {c:"HT",n:"Сердце",h:11,el:"fire",m:"подлопаточная",a:"CV14"},
+ {c:"SI",n:"Тонкий кишечник",h:13,el:"fire",m:"квадрицепс, мышцы живота",a:"CV4"},
+ {c:"BL",n:"Мочевой пузырь",h:15,el:"water",m:"крестцово-остистая, передняя большеберцовая, малоберцовые",a:"CV3"},
+ {c:"KI",n:"Почки",h:17,el:"water",m:"поясничная, подвздошная, верхняя трапеция",a:"GB25"},
+ {c:"CX",n:"Перикард",h:19,el:"fire",m:"портняжная, нежная, ягодичные, аддукторы, грушевидная",a:"CV17"},
+ {c:"TH",n:"Тройной обогреватель",h:21,el:"fire",m:"малая круглая, подостная",a:"CV5"},
+ {c:"GB",n:"Желчный пузырь",h:23,el:"wood",m:"подколенная",a:"GB24"},
+ {c:"LV",n:"Печень",h:1,el:"wood",m:"грудинная порция БГМ, ромбовидная",a:"LV14"}];
+const ELN={metal:"Металл",earth:"Земля",fire:"Огонь",water:"Вода",wood:"Дерево"};
+let selMer=null;
+const pad=h=>String(h%24).padStart(2,"0")+":00";
+function arcPath(h0,h1,r0,r1){
+  const a=h=>(h/24)*2*Math.PI-Math.PI/2, P=(r,h)=>[150+r*Math.cos(a(h)),150+r*Math.sin(a(h))];
+  const [x0,y0]=P(r1,h0),[x1,y1]=P(r1,h1),[x2,y2]=P(r0,h1),[x3,y3]=P(r0,h0);
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r1} ${r1} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A${r0} ${r0} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;
+}
+function drawClock(){
+  const now=new Date(), hr=now.getHours()+now.getMinutes()/60;
+  const cur=MER.find(m=>{const d=(hr-m.h+24)%24; return d<2;});
+  let s="";
+  MER.forEach(m=>{
+    const mid=m.h+1, a=(mid/24)*2*Math.PI-Math.PI/2;
+    s+=`<g class="hot mer el-${m.el}${selMer===m.c?" sel":""}${cur===m?" now":""}" data-m="${m.c}" tabindex="0" role="button" aria-label="${m.n}, ${pad(m.h)}–${pad(m.h+2)}"><path d="${arcPath(m.h,m.h+2,62,138)}"/><text x="${(150+100*Math.cos(a)).toFixed(1)}" y="${(150+100*Math.sin(a)+4).toFixed(1)}" text-anchor="middle">${m.c}</text></g>`;
+  });
+  [0,6,12,18].forEach(h=>{const a=(h/24)*2*Math.PI-Math.PI/2; s+=`<text x="${(150+50*Math.cos(a)).toFixed(1)}" y="${(150+50*Math.sin(a)+4).toFixed(1)}" text-anchor="middle" class="sk-lbl">${h}</text>`;});
+  const ah=(hr/24)*2*Math.PI-Math.PI/2;
+  s+=`<line x1="150" y1="150" x2="${(150+144*Math.cos(ah)).toFixed(1)}" y2="${(150+144*Math.sin(ah)).toFixed(1)}" class="clock-hand"/><circle cx="150" cy="150" r="5" class="clock-hub"/>`;
+  $("#clockSvg").innerHTML=s;
+  $("#clockSvg").querySelectorAll(".mer").forEach(g=>{
+    const go=()=>{selMer=g.dataset.m;drawClock();merInfo(MER.find(x=>x.c===selMer));};
+    g.addEventListener("click",go); g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+  });
+  if(!selMer&&cur) merInfo(cur,true);
+}
+function merInfo(m,isNow){
+  const opp=MER.find(x=>x.h===(m.h+12)%24);
+  setInfo("clock",{t:`${m.n} (${m.c})`,tag:(isNow?"активен сейчас · ":"")+"стихия: "+ELN[m.el],h:`<ul><li>Максимум энергии: <b>${pad(m.h)}–${pad(m.h+2)}</b></li><li>Минимум: ${pad(m.h+12)}–${pad(m.h+14)} (в это время максимум у меридиана «${opp.n}»)</li><li>Ассоциированные мышцы: ${m.m}</li><li>Точка тревоги: <b>${m.a}</b></li></ul><p class="note">Стрелка показывает текущее время. Нажмите на сектор, чтобы выбрать меридиан.</p>`});
+}
+
+/* игра мышца — орган */
+const ORG={"Сердце":["Подлопаточная"],"Лёгкие":["Передняя зубчатая","Дельтовидная","Клюво-плечевая"],"Печень":["Грудинная порция большой грудной","Ромбовидная"],"Желчный пузырь":["Подколенная"],"Желудок":["Ключичная порция большой грудной","Круглый пронатор"],"Селезёнка":["Средняя и нижняя трапеция"],"Поджелудочная":["Широчайшая","Трицепс"],"Тонкий кишечник":["Квадрицепс","Мышцы живота"],"Толстый кишечник":["Хамстринги","Квадратная мышца поясницы"],"Почки":["Поясничная","Подвздошная"],"Мочевой пузырь":["Передняя большеберцовая","Малоберцовые"],"Надпочечники":["Портняжная","Нежная","Камбаловидная"],"Репродуктивные органы":["Грушевидная","Аддукторы","Ягодичные"],"Щитовидная":["Малая круглая"],"Паращитовидная":["Подниматель лопатки"],"Тимус":["Подостная"],"Мозг":["Надостная"],"Глаза и уши":["Верхняя трапеция"],"Простата и матка":["Гребешковая"]};
+let mPairs=[], mSel=null, mOk=0, mErr=0;
+function newMatch(){
+  mPairs=shuffle(Object.keys(ORG)).slice(0,5).map(o=>({o,m:shuffle(ORG[o])[0],done:false}));
+  mSel=null; mOk=0; mErr=0; drawMatch();
+}
+function drawMatch(){
+  const L=shuffle(mPairs.map((p,i)=>i)), R=shuffle(mPairs.map((p,i)=>i));
+  if(!drawMatch.order||drawMatch.order.len!==mPairs) drawMatch.order={len:mPairs,L,R};
+  const o=drawMatch.order;
+  $("#mL").innerHTML=o.L.map(i=>`<button class="mbtn${mPairs[i].done?" done":""}${mSel===i?" sel":""}" data-l="${i}" ${mPairs[i].done?"disabled":""}>${esc(mPairs[i].m)}</button>`).join("");
+  $("#mR").innerHTML=o.R.map(i=>`<button class="mbtn org${mPairs[i].done?" done":""}" data-r="${i}" ${mPairs[i].done?"disabled":""}>${esc(mPairs[i].o)}</button>`).join("");
+  $("#mScore").innerHTML=mOk===mPairs.length?`<span>Все пары найдены. Ошибок: <b>${mErr}</b></span>`:`<span>Найдено <b>${mOk}</b> из ${mPairs.length}</span><span>Ошибок <b>${mErr}</b></span>`;
+  $("#mL").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{mSel=+b.dataset.l;drawMatch();});
+  $("#mR").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+    if(mSel===null) return;
+    const r=+b.dataset.r;
+    if(r===mSel){ mPairs[mSel].done=true; mOk++; mSel=null; drawMatch(); }
+    else { mErr++; b.classList.add("bad"); setTimeout(()=>b.classList.remove("bad"),600); drawMatchScore(); }
+  });
+}
+function drawMatchScore(){ $("#mScore").innerHTML=`<span>Найдено <b>${mOk}</b> из ${mPairs.length}</span><span>Ошибок <b>${mErr}</b></span>`; }
+$("#mNew").addEventListener("click",newMatch);
+
+/* ================= старт ================= */
+initTTS(); renderRef(); buildDeck(); startQuiz(); drawBody(); drawTemp(); newMatch(); drawClock(); route(); booted=true;
+</script>
+</body></html>
